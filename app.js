@@ -157,14 +157,20 @@
   document.querySelectorAll("[data-open-contact]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const preset = btn.getAttribute("data-open-contact") || "";
-      if (reqPlan && preset) {
+            if (reqPlan && preset) {
+        const p = preset.toLowerCase();
+        const key = p.includes("standard") ? "standard"
+          : p.includes("custom") ? "custom"
+          : p.includes("demo") || p.includes("support") ? "demo"
+          : "pro";
         for (const opt of reqPlan.options) {
-          if (opt.value.toLowerCase().includes(preset.toLowerCase().split(" ")[0])) {
+          if (opt.value.toLowerCase().includes(key)) {
             reqPlan.value = opt.value;
             break;
           }
         }
       }
+
       syncRequestMailto();
       openModal(ctModal);
     });
