@@ -90,34 +90,67 @@
   const a4Btn = document.getElementById("toggleA4View");
   let a4Scrolled = false;
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.dataset.tab;
-      const data = SCREENS[key];
-      if (!data) return;
+  const tabOrder = Array.from(tabBtns).map((b) => b.dataset.tab);
+  let activeIdx = 0;
+  let autoTimer = null;
+  let isPaused = false;
 
-      tabBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+  function showTab(index) {
+    const key = tabOrder[index];
+    const data = SCREENS[key];
+    if (!data) return;
+    activeIdx = index;
 
-      a4Scrolled = false;
+    tabBtns.forEach((b, i) => {
+      const isCurrent = i === index;
+      b.classList.toggle("active", isCurrent);
+      b.setAttribute("aria-selected", String(isCurrent));
+    });
+
+    a4Scrolled = false;
+    imgEl.style.transition = "opacity 0.22s ease";
+    imgEl.style.opacity = "0.35";
+    setTimeout(() => {
       imgEl.src = data.img;
       imgEl.alt = data.title;
-      tagEl.textContent = data.tag;
-      titleEl.textContent = data.title;
-      descEl.textContent = data.desc;
+      imgEl.style.opacity = "1";
+    }, 110);
 
-      if (key === "a4") {
-        a4Wrap.hidden = false;
-        a4Btn.textContent = "Show Scrolled Totals & Signatory ↓";
-      } else {
-        a4Wrap.hidden = true;
-      }
+    tagEl.textContent = data.tag;
+    titleEl.textContent = data.title;
+    descEl.textContent = data.desc;
+
+    if (key === "a4") {
+      a4Wrap.hidden = false;
+      a4Btn.textContent = "Show Scrolled Totals & Signatory ↓";
+    } else {
+      a4Wrap.hidden = true;
+    }
+  }
+
+  function scheduleAuto(delayMs = 4500) {
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => {
+      if (!isPaused) showTab((activeIdx + 1) % tabOrder.length);
+      scheduleAuto(4500);
+    }, delayMs);
+  }
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      showTab(idx);
+      scheduleAuto(8000); // give user 8s after manual click before resuming auto-cycle
     });
   });
+
+  const stageEl = document.querySelector(".screen-stage");
+  if (stageEl) {
+    stageEl.addEventListener("mouseenter", () => { isPaused = true; });
+    stageEl.addEventListener("mouseleave", () => { isPaused = false; });
+    stageEl.addEventListener("touchstart", () => { scheduleAuto(8000); }, { passive: true });
+  }
+
+  if (tabOrder.length > 1) scheduleAuto(4500);
 
   if (a4Btn) {
     a4Btn.addEventListener("click", () => {
@@ -126,6 +159,7 @@
       a4Btn.textContent = a4Scrolled
         ? "Show Top Buyer & Line Items ↑"
         : "Show Scrolled Totals & Signatory ↓";
+      scheduleAuto(8000);
     });
   }
 
