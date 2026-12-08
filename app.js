@@ -1,0 +1,251 @@
+(() => {
+  const OWNER_EMAIL = "kaif5.kh@gmail.com";
+  const RELEASES_API = "https://api.github.com/repos/KaifH-PC/k-ledger-web/releases/latest";
+
+  // 1. Sticky header scroll state
+  const header = document.getElementById("siteHeader");
+  const syncHeader = () => {
+    if (!header) return;
+    header.classList.toggle("scrolled", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
+
+  // 2. Mobile menu toggle
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = !mobileMenu.hidden;
+      mobileMenu.hidden = isOpen;
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+    mobileMenu.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", () => {
+        mobileMenu.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 3. Interactive Feature Screen Explorer
+  const SCREENS = {
+    dashboard: {
+      img: "assets/screens/01_dashboard.png",
+      tag: "LIVE DASHBOARD",
+      title: "Know today's sales, real profit, and alerts in one glance.",
+      desc: "Instant Cash/UPI/Card breakdown, live estimated profit margin, low-stock reorder watchlist, and unclaimed customer repair alerts — updated the second a bill is saved."
+    },
+    suppliers: {
+      img: "assets/screens/02_suppliers_payables.png",
+      tag: "OWNER-ONLY SUPPLIERS & PAYABLES",
+      title: "Track every wholesaler bill, payout, and pending balance.",
+      desc: "Compare Total Bought vs. Paid vs. Left to Pay across all distributors in one bar graph, then open any party's chronological Khata ledger in a single click."
+    },
+    stock: {
+      img: "assets/screens/03_stock_catalog.png",
+      tag: "MULTI-GODOWN & SERIALS",
+      title: "Split Shop Floor and Godown stock with per-unit Serial/IMEI tracking.",
+      desc: "Know exactly how many pieces sit on your counter versus your godown. Track warranty dates and serial numbers per box, or bulk-import your catalog via CSV."
+    },
+    repairs: {
+      img: "assets/screens/04_repair_desk.png",
+      tag: "CUSTOMER REPAIR DESK",
+      title: "Isolated repair job sheets with 15-day & 30-day unclaimed alerts.",
+      desc: "Log incoming laptops and phones with accessories, rack/shelf location, advance payments, and balance due. Pull replacement parts straight from shop stock with atomic deduction."
+    },
+    a4: {
+      img: "assets/screens/06_a4_gst_invoice.png",
+      imgAlt: "assets/screens/06b_a4_gst_invoice_totals.png",
+      tag: "CLASSIC INDIAN A4 GST INVOICE",
+      title: "Clean A4 Portrait Tax Invoices with HSN, CGST/SGST & MRP Savings.",
+      desc: "Built for Indian retail counters: itemised serial numbers, warranty terms, exact 2-decimal GST math, whole-rupee round-off, Gross MRP discount savings, and Authorised Signatory."
+    },
+    thermal: {
+      img: "assets/screens/05_thermal_bill.png",
+      tag: "80MM & 58MM THERMAL SLIPS",
+      title: "Instant counter receipts in one keypress.",
+      desc: "Switch cleanly between 58mm, 80mm thermal, and A4 PDF without changing settings. Includes item serials, GST summary, and total customer savings right on the slip."
+    },
+    stickers: {
+      img: "assets/screens/08_barcode_stickers.png",
+      tag: "OFFLINE BARCODE & QR STICKERS",
+      title: "Print shop-branded Code 128 or 2D QR labels for loose stock.",
+      desc: "Generate A4 label sheets or 50mm thermal sticker rolls 100% offline for unlabelled cables, chargers, and accessories — complete with SKU and MRP."
+    },
+    lan: {
+      img: "assets/screens/07_connect_phone_qr.png",
+      tag: "PRO · MULTI-PC LAN & PHONE QR",
+      title: "Connect Godown PCs and your phone over shop Wi-Fi — zero internet.",
+      desc: "Point your phone camera at the local QR code to check live sales, scan barcodes with your phone camera, or let a second counter PC bill directly into your Main PC."
+    }
+  };
+
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const imgEl = document.getElementById("activeScreenImg");
+  const tagEl = document.getElementById("activeScreenTag");
+  const titleEl = document.getElementById("activeScreenTitle");
+  const descEl = document.getElementById("activeScreenDesc");
+  const a4Wrap = document.getElementById("a4ToggleWrap");
+  const a4Btn = document.getElementById("toggleA4View");
+  let a4Scrolled = false;
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.tab;
+      const data = SCREENS[key];
+      if (!data) return;
+
+      tabBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      a4Scrolled = false;
+      imgEl.src = data.img;
+      imgEl.alt = data.title;
+      tagEl.textContent = data.tag;
+      titleEl.textContent = data.title;
+      descEl.textContent = data.desc;
+
+      if (key === "a4") {
+        a4Wrap.hidden = false;
+        a4Btn.textContent = "Show Scrolled Totals & Signatory ↓";
+      } else {
+        a4Wrap.hidden = true;
+      }
+    });
+  });
+
+  if (a4Btn) {
+    a4Btn.addEventListener("click", () => {
+      a4Scrolled = !a4Scrolled;
+      imgEl.src = a4Scrolled ? SCREENS.a4.imgAlt : SCREENS.a4.img;
+      a4Btn.textContent = a4Scrolled
+        ? "Show Top Buyer & Line Items ↑"
+        : "Show Scrolled Totals & Signatory ↓";
+    });
+  }
+
+  // 4. Modals (Download & Privacy-Safe Email Contact)
+  const dlModal = document.getElementById("downloadModal");
+  const ctModal = document.getElementById("contactModal");
+  const reqPlan = document.getElementById("reqPlan");
+  const reqShop = document.getElementById("reqShop");
+  const reqCode = document.getElementById("reqCode");
+  const reqNotes = document.getElementById("reqNotes");
+  const mailtoSubmit = document.getElementById("mailtoSubmit");
+  const copyBtn = document.getElementById("copyRequestBtn");
+
+  const openModal = (el) => {
+    if (!el) return;
+    el.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeAllModals = () => {
+    [dlModal, ctModal].forEach((m) => { if (m) m.hidden = true; });
+    document.body.style.overflow = "";
+  };
+
+  document.querySelectorAll("[data-open-download]").forEach((btn) => {
+    btn.addEventListener("click", () => openModal(dlModal));
+  });
+
+  document.querySelectorAll("[data-open-contact]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = btn.getAttribute("data-open-contact") || "";
+      if (reqPlan && preset) {
+        for (const opt of reqPlan.options) {
+          if (opt.value.toLowerCase().includes(preset.toLowerCase().split(" ")[0])) {
+            reqPlan.value = opt.value;
+            break;
+          }
+        }
+      }
+      syncRequestMailto();
+      openModal(ctModal);
+    });
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", closeAllModals);
+  });
+
+  [dlModal, ctModal].forEach((m) => {
+    if (!m) return;
+    m.addEventListener("click", (e) => {
+      if (e.target === m) closeAllModals();
+    });
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllModals();
+  });
+
+  function buildRequestText() {
+    const plan = reqPlan ? reqPlan.value : "K-Ledger License";
+    const shop = (reqShop?.value || "").trim() || "[My Shop Name]";
+    const code = (reqCode?.value || "").trim() || "[Not installed yet / Demo]";
+    const notes = (reqNotes?.value || "").trim();
+    const lines = [
+      "Hi Kaif,",
+      "",
+      `I would like to inquire about: ${plan}`,
+      `Shop Name: ${shop}`,
+      `Device Code: ${code}`,
+    ];
+    if (notes) lines.push("", `Additional Notes: ${notes}`);
+    lines.push("", "Please share the next steps. Thank you!");
+    return lines.join("\n");
+  }
+
+  function syncRequestMailto() {
+    if (!mailtoSubmit) return;
+    const subject = encodeURIComponent(`K-Ledger Inquiry — ${reqPlan?.value || "License"}`);
+    const body = encodeURIComponent(buildRequestText());
+    mailtoSubmit.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+  }
+
+  [reqPlan, reqShop, reqCode, reqNotes].forEach((el) => {
+    if (el) el.addEventListener("input", syncRequestMailto);
+  });
+  syncRequestMailto();
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const text = buildRequestText();
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = copyBtn.textContent;
+        copyBtn.textContent = "Copied! Paste into your email to kaif5.kh@gmail.com";
+        setTimeout(() => { copyBtn.textContent = old; }, 2600);
+      } catch {
+        window.prompt("Copy this request text:", text);
+      }
+    });
+  }
+
+  // 5. Auto-fetch latest GitHub Release for version badges & direct .exe link
+  fetch(RELEASES_API)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((rel) => {
+      if (!rel || !rel.tag_name) return;
+      const ver = rel.tag_name.startsWith("v") ? rel.tag_name : `v${rel.tag_name}`;
+      document.querySelectorAll("[data-version-badge]").forEach((el) => { el.textContent = ver; });
+      document.querySelectorAll("[data-version-text]").forEach((el) => {
+        el.textContent = `Version ${ver.replace(/^v/, "")}`;
+      });
+      const exeAsset = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
+      const dlLink = document.getElementById("directDownloadLink");
+      if (dlLink && exeAsset && exeAsset.browser_download_url) {
+        dlLink.href = exeAsset.browser_download_url;
+        dlLink.textContent = `Download ${exeAsset.name} (${ver})`;
+      }
+    })
+    .catch(() => {
+      // Fallback stays on latest GitHub Releases page cleanly
+    });
+})();
