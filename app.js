@@ -136,6 +136,7 @@
   const reqShop = document.getElementById("reqShop");
   const reqCode = document.getElementById("reqCode");
   const reqNotes = document.getElementById("reqNotes");
+  const reqAmc = document.getElementById("reqAmc");
   const mailtoSubmit = document.getElementById("mailtoSubmit");
   const copyBtn = document.getElementById("copyRequestBtn");
 
@@ -157,11 +158,12 @@
   document.querySelectorAll("[data-open-contact]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const preset = btn.getAttribute("data-open-contact") || "";
-            if (reqPlan && preset) {
+      if (reqPlan && preset) {
         const p = preset.toLowerCase();
         const key = p.includes("standard") ? "standard"
           : p.includes("custom") ? "custom"
-          : p.includes("demo") || p.includes("support") ? "demo"
+          : p.includes("amc") ? "amc"
+          : p.includes("demo") || p.includes("support") || p.includes("extension") ? "demo"
           : "pro";
         for (const opt of reqPlan.options) {
           if (opt.value.toLowerCase().includes(key)) {
@@ -169,8 +171,8 @@
             break;
           }
         }
+        if (reqAmc) reqAmc.checked = false;
       }
-
       syncRequestMailto();
       openModal(ctModal);
     });
@@ -196,6 +198,7 @@
     const shop = (reqShop?.value || "").trim() || "[My Shop Name]";
     const code = (reqCode?.value || "").trim() || "[Not installed yet / Demo]";
     const notes = (reqNotes?.value || "").trim();
+    const includeAmc = reqAmc && reqAmc.checked;
     const lines = [
       "Hi Kaif,",
       "",
@@ -203,6 +206,9 @@
       `Shop Name: ${shop}`,
       `Device Code: ${code}`,
     ];
+    if (includeAmc && !plan.toLowerCase().includes("amc")) {
+      lines.push("Optional AMC (₹1,200/yr): Yes, please include Priority Support & Maintenance");
+    }
     if (notes) lines.push("", `Additional Notes: ${notes}`);
     lines.push("", "Please share the next steps. Thank you!");
     return lines.join("\n");
@@ -215,8 +221,8 @@
     mailtoSubmit.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
   }
 
-  [reqPlan, reqShop, reqCode, reqNotes].forEach((el) => {
-    if (el) el.addEventListener("input", syncRequestMailto);
+  [reqPlan, reqShop, reqCode, reqNotes, reqAmc].forEach((el) => {
+    if (el) { el.addEventListener("input", syncRequestMailto); el.addEventListener("change", syncRequestMailto); }
   });
   syncRequestMailto();
 
