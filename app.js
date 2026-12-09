@@ -1,6 +1,6 @@
 (() => {
   const OWNER_EMAIL = "kaif5.kh@gmail.com";
-  const RELEASES_API = "https://api.github.com/repos/KaifH-PC/k-ledger-web/releases/latest";
+  const RELEASES_LIST_API = "https://api.github.com/repos/KaifH-PC/k-ledger-web/releases?per_page=5";
 
   // 1. Sticky header scroll state
   const header = document.getElementById("siteHeader");
@@ -139,7 +139,7 @@
   tabBtns.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
       showTab(idx);
-      scheduleAuto(8000); // give user 8s after manual click before resuming auto-cycle
+      scheduleAuto(8000);
     });
   });
 
@@ -274,24 +274,132 @@
     });
   }
 
-  // 5. Auto-fetch latest GitHub Release for version badges & direct .exe link
-  fetch(RELEASES_API)
+  // Helper: safely render inline **bold** and `code` inside a DOM element
+  function appendFormattedText(parent, text) {
+    const tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g;
+    let last = 0;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > last) {
+        parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+      }
+      const tok = match[0];
+      if (tok.startsWith("**")) {
+        const strong = document.createElement("strong");
+        strong.textContent = tok.slice(2, -2);
+        parent.appendChild(strong);
+      } else if (tok.startsWith("`")) {
+        const code = document.createElement("code");
+        code.textContent = tok.slice(1, -1);
+        parent.appendChild(code);
+      } else {
+        const em = document.createElement("em");
+        em.textContent = tok.slice(1, -1);
+        parent.appendChild(em);
+      }
+      last = tokenRe.lastIndex;
+    }
+    if (last < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(last)));
+    }
+  }
+
+  // Helper: extract clean changelog bullets from GitHub Release markdown body
+  function parseReleaseBullets(body) {
+    if (!body) return [];
+    const bullets = [];
+    let skippingInstall = false;
+    for (const rawLine of body.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (/^#{1,4}\s+/i.test(line)) {
+        skippingInstall = /how to install|install\s*\/\s*update|downloads?/i.test(line);
+        continue;
+      }
+      if (skippingInstall) continue;
+      const m = line.match(/^[-*•]\s+(.+)$/);
+      if (m) bullets.push(m[1].trim());
+    }
+    return bullets.slice(0, 5);
+  }
+
+  // 5. Auto-fetch GitHub Releases for version badges, direct .exe link, and Shipped Updates changelog
+  fetch(RELEASES_LIST_API)
     .then((r) => (r.ok ? r.json() : null))
-    .then((rel) => {
-      if (!rel || !rel.tag_name) return;
-      const ver = rel.tag_name.startsWith("v") ? rel.tag_name : `v${rel.tag_name}`;
-      document.querySelectorAll("[data-version-badge]").forEach((el) => { el.textContent = ver; });
+    .then((list) => {
+      if (!Array.isArray(list)) return;
+      const published = list.filter((r) => r && !r.draft && !r.prerelease && r.tag_name);
+      if (!published.length) return;
+
+      const latest = published[0];
+      const latestVer = latest.tag_name.startsWith("v") ? latest.tag_name : `v${latest.tag_name}`;
+
+      document.querySelectorAll("[data-version-badge]").forEach((el) => { el.textContent = latestVer; });
       document.querySelectorAll("[data-version-text]").forEach((el) => {
-        el.textContent = `Version ${ver.replace(/^v/, "")}`;
+        el.textContent = `Version ${latestVer.replace(/^v/, "")}`;
       });
-      const exeAsset = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
+
+      const exeAsset = (latest.assets || []).find((a) => /\.exe$/i.test(a.name));
       const dlLink = document.getElementById("directDownloadLink");
       if (dlLink && exeAsset && exeAsset.browser_download_url) {
         dlLink.href = exeAsset.browser_download_url;
-        dlLink.textContent = `Download ${exeAsset.name} (${ver})`;
+        dlLink.textContent = `Download ${exeAsset.name} (${latestVer})`;
+      }
+
+      // Auto-sync Shipped Updates section with live GitHub Releases
+      const changelogEl = document.getElementById("changelogList");
+      if (changelogEl) {
+        const frag = document.createDocumentFragment();
+        published.slice(0, 4).forEach((rel, idx) => {
+          const ver = rel.tag_name.startsWith("v") ? rel.tag_name : `v${rel.tag_name}`;
+          const rawTitle = (rel.name || ver).replace(/^K-Ledger\s+v?[\d.]+\s*[—–-]\s*/i, "").trim();
+          const title = rawTitle && rawTitle.toLowerCase() !== ver.toLowerCase()
+            ? rawTitle
+            : `K-Ledger ${ver} Release`;
+          const bullets = parseReleaseBullets(rel.body);
+
+          const article = document.createElement("article");
+          article.className = "log-item";
+
+          const meta = document.createElement("div");
+          meta.className = "log-meta mono";
+          const verSpan = document.createElement("span");
+          verSpan.className = "log-ver";
+          verSpan.textContent = ver;
+          meta.appendChild(verSpan);
+
+          if (idx === 0) {
+            const tagSpan = document.createElement("span");
+            tagSpan.className = "log-tag";
+            tagSpan.textContent = "LATEST";
+            meta.appendChild(tagSpan);
+          }
+
+          const bodyDiv = document.createElement("div");
+          bodyDiv.className = "log-body";
+          const h3 = document.createElement("h3");
+          h3.textContent = title;
+          bodyDiv.appendChild(h3);
+
+          if (bullets.length) {
+            const ul = document.createElement("ul");
+            bullets.forEach((b) => {
+              const li = document.createElement("li");
+              appendFormattedText(li, b);
+              ul.appendChild(li);
+            });
+            bodyDiv.appendChild(ul);
+          }
+
+          article.appendChild(meta);
+          article.appendChild(bodyDiv);
+          frag.appendChild(article);
+        });
+
+        changelogEl.innerHTML = "";
+        changelogEl.appendChild(frag);
       }
     })
     .catch(() => {
-      // Fallback stays on latest GitHub Releases page cleanly
+      // Fallback keeps static HTML changelog & latest GitHub Releases page cleanly
     });
 })();
