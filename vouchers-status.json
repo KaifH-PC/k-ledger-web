@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-17",
+  "summary": {
+    "total": 20,
+    "availablePro": 10,
+    "availableStandard": 10,
+    "used": 0
+  },
+  "vouchers": {
+    "6b1be3f268a81d9883dedc9e006fff3c9593ea5f8ca76d648f6f52f4f0bbd629": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "86fdc5059c0fe36a81cd649db5e0347dc2f27578a32585a4615fda5bc6ee2adb": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "d135788f582869e307f79fb26b075d9f0cca0b5ee61d0397f3a1cbf691b737cd": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "d2c890e2777f9c35fc6d415486d3a9d057c4c24d573d45440c3939e697b22c26": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "7b606907893322a78964f1d3489f088a0082e470b2e79b5e535058acf7022195": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "4947e3f6d30734512acb0376deab0fcc000861e0153ba554fb85b74e705a4599": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "a9f25dc73ce297a267e2cbdece94766d42e3487f26a5d6d5f505fad11e1bbffd": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "ef3e3f9f90a8404fde90578196a9a2d9cf80f4300868fb8f0163cf993fb4274d": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "42af751db903361fafd82f6696eeff8020fed63e21f7e40a5fc62d670ee6315f": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "8eec8204097d640e6c8f742315a26223d47a47d6d9eadd583898b9e94578e553": {
+      "tier": "PRO",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "a756c7ce59500dc78fc7c121de7d3eb302ec8c8344851fdc08602d2d1716de30": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "8fb96a959e63c4144bd0a242bf9d4dc95ad12455ffb673f5fe12547b21c55730": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "e7166511be700baff10e590c517c1d4d793770e9b6e23e1be20ad475d7645f86": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "a71f99a5c42623c038b6507196da2eb949d5c3edefa881c8c926e7dd2b7b348f": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "7ae5aead88758f2ba5274430879298bb39c71b278953ba51643a4c1d7df80ab5": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "2159e688e6e6407f6640438af576cd36c18c529279237e86768da371c25ae75e": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "6d686f5976aeb41dca494831a841d006bd5c01f6c9320b70968b7f4f6bea0d44": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "9ee7b9eff634599b7e462a80d75c1af482bfbccece955d74fa44ed25553ed6f3": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "04c825e22ded26f8bc7b7e7154e300f01beb74b2e5266445add66bf3c3256e32": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    },
+    "603935a27d9baafdde800cc28844e184a8513d27a290439b7a85f67ed73a4c84": {
+      "tier": "STANDARD",
+      "status": "UNUSED",
+      "redeemedAt": "",
+      "deviceHint": ""
+    }
+  }
+}
