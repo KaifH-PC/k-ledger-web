@@ -24,7 +24,7 @@
       <a href="#top" class="brand">
         <img src="icon.png" alt="K-Ledger" class="brand-icon" width="32" height="32" />
         <span class="brand-name">K-Ledger</span>
-        <span class="version-pill mono" data-version-badge>v1.2.1</span>
+        <span class="version-pill mono" data-version-badge>v1.3.1</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
@@ -33,6 +33,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#custom">Custom Shop</a>
         <a href="#changelog">Changelog</a>
+        <a href="vouchers.html">Verify Voucher</a>
       </nav>
 
       <div class="header-actions">
@@ -51,6 +52,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#custom">Custom Shop Edition</a>
       <a href="#changelog">Changelog</a>
+      <a href="vouchers.html">Verify / Redeem Voucher</a>
       <button type="button" class="btn btn-primary btn-full" data-open-download>Download for Windows</button>
     </div>
   </header>
@@ -93,7 +95,7 @@
       </div>
 
       <div class="hero-meta mono">
-        <span data-version-text>Version 1.2.1</span>
+        <span data-version-text>Version 1.3.1</span>
         <span class="dot">&middot;</span>
         <span>Windows 10 / 11 (64-bit)</span>
         <span class="dot">&middot;</span>
@@ -139,7 +141,7 @@
         <p class="section-kicker mono">02 / EVERY SCREEN</p>
         <h2 class="section-title">Inspect the actual software.</h2>
         <p class="section-desc">
-          Click through real K-Ledger <span data-version-badge>v1.2.1</span> screens. Every button, shortcut, and print layout was designed on an actual electronics shop counter.
+          Click through real K-Ledger <span data-version-badge>v1.3.1</span> screens. Every button, shortcut, and print layout was designed on an actual electronics shop counter.
         </p>
       </div>
 
@@ -347,7 +349,7 @@
     <div class="container">
       <div class="section-head">
         <p class="section-kicker mono">05 / HOW TO BUY &amp; ACTIVATE</p>
-        <h2 class="section-title">Offline cryptographic activation in under 2 minutes.</h2>
+        <h2 class="section-title">Hardware-locked activation in under 2 minutes.</h2>
       </div>
 
       <div class="steps-grid">
@@ -359,14 +361,14 @@
 
         <div class="step-card">
           <span class="step-num mono">02</span>
-          <h3>Email Your Device Code</h3>
-          <p>Open <strong>Owner Settings &rarr; License &amp; About</strong>, copy your unique <code>KL-XXXX-XXXX</code> Device Code, and email <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a> with your chosen plan.</p>
+          <h3>Send Your Device Code or Voucher</h3>
+          <p>Open <strong>Owner Settings &rarr; License &amp; About</strong>, copy your <code>KL-XXXX-XXXX</code> Device Code, and email <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a> — or redeem a prepaid card on the <a href="vouchers.html">Voucher Portal</a>.</p>
         </div>
 
         <div class="step-card">
           <span class="step-num mono">03</span>
-          <h3>Paste &amp; Activate Offline</h3>
-          <p>Once confirmed, you receive your hardware-locked Ed25519 Activation Key and official License Certificate. Paste it in K-Ledger — verifies 100% offline forever.</p>
+          <h3>Paste &amp; Unlock This PC</h3>
+          <p>Once confirmed, you receive your hardware-locked Ed25519 Activation Key and official License Certificate. Paste it in K-Ledger to permanently unlock your shop PC.</p>
         </div>
       </div>
     </div>
@@ -383,8 +385,23 @@
       <div class="changelog-list" id="changelogList">
         <article class="log-item">
           <div class="log-meta mono">
-            <span class="log-ver">v1.2.1</span>
+            <span class="log-ver">v1.3.1</span>
             <span class="log-tag">LATEST</span>
+          </div>
+          <div class="log-body">
+            <h3>Unified Stock Modals, Per-Location Filtering &amp; Safe Base Transitions</h3>
+            <ul>
+              <li><strong>Unified Item Entry Across All Modals:</strong> Customer Return, Return to Supplier, Move Stock, and Damage / Expiry Write-Off now match the streamlined <code>+ Add Stock</code> layout with zero pre-filled dummy rows, unified search/barcode scanning, and <code>+ Add Another Item (Alt+A)</code>.</li>
+              <li><strong>Per-Location Stock &amp; Valuation Filter:</strong> Filter Stock &amp; Serials by any Shop Floor or Godown with live valuation totals and inline multi-location breakdowns.</li>
+              <li><strong>Safe Trial-to-Base Transition:</strong> Guided zero-data-loss window when moving from Pro Trial to Base with extra locations or staff, plus consistent <code>Move &amp; Delete</code> location cleanup.</li>
+              <li><strong>Hardware-Locked Licensing &amp; Voucher Support:</strong> Refined Ed25519 hardware-locked activation UI and prepaid voucher verification portal.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="log-item">
+          <div class="log-meta mono">
+            <span class="log-ver">v1.2.1</span>
           </div>
           <div class="log-body">
             <h3>Sales &amp; Repair Graphs + Direct Activation</h3>
@@ -401,12 +418,12 @@
             <span class="log-ver">v1.2.0</span>
           </div>
           <div class="log-body">
-            <h3>30-Day Full-Pro Trial, Ed25519 Offline Licensing &amp; GST Precision</h3>
+            <h3>30-Day Full-Pro Trial, Ed25519 Hardware-Locked Licensing &amp; GST Precision</h3>
             <ul>
-              <li>30-day full-Pro trial with safe Read-Only Day-31 lock (zero data loss) and instant offline Ed25519 key verification.</li>
+              <li>30-day full-Pro trial with safe Read-Only Day-31 lock (zero data loss) and instant Ed25519 hardware-locked key verification.</li>
               <li>Exact 2-decimal Indian GST math with separate Tally-style whole-rupee Round-Off line and Gross MRP discount savings summary.</li>
               <li>Min Selling Rate floor protection, Owner-only backdating lock, strict 10-digit Indian phone validation, and Camera Scan on Repair Service Tags.</li>
-              <li>Clean single Windows installer (<code>K-Ledger Setup.exe</code>) with offline-safe automatic update checks.</li>
+              <li>Clean single Windows installer (<code>K-Ledger Setup.exe</code>) with silent automatic update checks.</li>
             </ul>
           </div>
         </article>
@@ -443,6 +460,7 @@
         <a href="legal.html#privacy">Privacy</a>
         <a href="legal.html#terms">Terms</a>
         <a href="legal.html#refunds">Refunds</a>
+        <a href="vouchers.html">Verify Voucher</a>
         <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a>
         <a href="https://github.com/KaifH-PC/k-ledger-web/releases" target="_blank" rel="noopener">GitHub Releases</a>
         <button type="button" class="link-btn" data-open-contact="Support / Demo">Request Demo</button>
@@ -455,7 +473,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
       <div class="modal-head">
         <div>
-          <p class="modal-kicker mono" data-version-badge>v1.2.1</p>
+          <p class="modal-kicker mono" data-version-badge>v1.3.1</p>
           <h3 id="dlTitle">Download K-Ledger for Windows</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
@@ -463,7 +481,7 @@
 
       <div class="modal-body">
         <p class="modal-lead">
-          Includes the full Pro edition free for 30 days. Runs 100% offline on Windows 10 &amp; Windows 11 (64-bit).
+          Includes the full Pro edition free for 30 days. Local-first desktop app for Windows 10 &amp; Windows 11 (64-bit).
         </p>
 
         <a
