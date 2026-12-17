@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>K-Ledger — Voucher Verification &amp; License Activation</title>
+  <link rel="icon" type="image/png" href="icon.png" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -83,9 +84,12 @@
 <body>
   <header>
     <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-      <div>
-        <div class="brand"><span>K-</span>LEDGER</div>
-        <div class="sub">Official Prepaid Voucher Verification &amp; Activation Portal</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="icon.png" alt="K-Ledger" width="34" height="34" style="border-radius:8px;display:block;" />
+        <div>
+          <div class="brand"><span>K-</span>LEDGER</div>
+          <div class="sub">Official Prepaid Voucher Verification &amp; Activation Portal</div>
+        </div>
       </div>
       <a href="./index.html" class="btn btn-dark" style="font-size:12px;padding:8px 14px;">Back to Website</a>
     </div>
@@ -233,22 +237,13 @@
 
         var subject = encodeURIComponent('K-Ledger Voucher Activation — ' + code);
         var body = encodeURIComponent(
-          'Hello K-Ledger Licensing Team,
-
-' +
-          'Please issue my Activation Key for the following prepaid voucher:
-
-' +
-          'Voucher Code: ' + code + '
-' +
-          'Plan: ' + planName + '
-' +
-          'PC Device Code: ' + (dev || '[Paste your KL-XXXX-XXXX Device Code here]') + '
-' +
-          'Shop Name: [Your Shop Name]
-' +
-          'City: [Your City]
-'
+          'Hello K-Ledger Licensing Team,\n\n' +
+          'Please issue my Activation Key for the following prepaid voucher:\n\n' +
+          'Voucher Code: ' + code + '\n' +
+          'Plan: ' + planName + '\n' +
+          'PC Device Code: ' + (dev || '[Paste your KL-XXXX-XXXX Device Code here]') + '\n' +
+          'Shop Name: [Your Shop Name]\n' +
+          'City: [Your City]\n'
         );
 
         box.className = 'status-box status-valid';
