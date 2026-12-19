@@ -930,3 +930,10 @@ button { font: inherit; cursor: pointer; }
     white-space: nowrap;
   }
 }
+
+/* Changelog Footer Link */
+.changelog-footer {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-start;
+}

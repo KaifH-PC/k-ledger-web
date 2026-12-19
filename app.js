@@ -1,6 +1,8 @@
 (() => {
   const OWNER_EMAIL = "kaif5.kh@gmail.com";
   const RELEASES_LIST_API = "https://api.github.com/repos/KaifH-PC/k-ledger-web/releases?per_page=5";
+  const MAX_RELEASES_SHOWN = 3;
+  const MAX_BULLETS_PER_RELEASE = 3;
 
   // 1. Sticky header scroll state
   const header = document.getElementById("siteHeader");
@@ -32,52 +34,52 @@
   const SCREENS = {
     dashboard: {
       img: "01_dashboard.png",
-      tag: "LIVE DASHBOARD",
+      tag: "LIVE DASHBOARD & GLOBAL SEARCH",
       title: "Know today's sales, real profit, and alerts in one glance.",
-      desc: "Instant Cash/UPI/Card breakdown, live estimated profit margin, low-stock reorder watchlist, and unclaimed customer repair alerts — updated the second a bill is saved."
+      desc: "Instant Cash/UPI/Card breakdown, live estimated profit margin, low-stock reorder watchlist, and live global search across items, serials, and bills — updated the second a voucher is saved."
     },
     suppliers: {
       img: "02_suppliers_payables.png",
-      tag: "OWNER-ONLY SUPPLIERS & PAYABLES",
-      title: "Track every wholesaler bill, payout, and pending balance.",
-      desc: "Compare Total Bought vs. Paid vs. Left to Pay across all distributors in one bar graph, then open any party's chronological Khata ledger in a single click."
+      tag: "OWNER-ONLY SUPPLIERS & BILL-WISE ENTRY",
+      title: "Track wholesaler bills, payouts, and pending balances in Tally style.",
+      desc: "Switch between Bill-Wise and Item-Wise purchase entry (Ctrl+H) with duplicate supplier bill blocking, compare Total Bought vs. Paid vs. Left to Pay, and open any party's Khata ledger in one click."
     },
     stock: {
       img: "03_stock_catalog.png",
-      tag: "MULTI-GODOWN & SERIALS",
+      tag: "MULTI-GODOWN, SERIALS & COUNTER PRIVACY",
       title: "Split Shop Floor and Godown stock with per-unit Serial/IMEI tracking.",
-      desc: "Know exactly how many pieces sit on your counter versus your godown. Track warranty dates and serial numbers per box, or bulk-import your catalog via CSV."
+      desc: "Move stock silently between Shop Floor and Godown (Alt+F7), quote customers using clear Sell Rates while keeping Min Rate and Stock Valuation locked to the Owner, and toggle MRP on or off in Settings."
     },
     repairs: {
       img: "04_repair_desk.png",
-      tag: "CUSTOMER REPAIR DESK",
-      title: "Isolated repair job sheets with 15-day & 30-day unclaimed alerts.",
-      desc: "Log incoming laptops and phones with accessories, rack/shelf location, advance payments, and balance due. Pull replacement parts straight from shop stock with atomic deduction."
+      tag: "CUSTOMER REPAIR DESK & HISTORY",
+      title: "Isolated repair jobs with shop-stock parts and returning customer history.",
+      desc: "Log incoming devices with accessories, shelf location, and advance payments. Pull replacement parts straight from shop stock with atomic deduction, filter by date range, and view past repairs for returning customers automatically."
     },
     a4: {
       img: "06_a4_gst_invoice.png",
       imgAlt: "06b_a4_gst_invoice_totals.png",
       tag: "CLASSIC INDIAN A4 GST INVOICE",
-      title: "Clean A4 Portrait Tax Invoices with HSN, CGST/SGST & MRP Savings.",
-      desc: "Built for Indian retail counters: itemised serial numbers, warranty terms, exact 2-decimal GST math, whole-rupee round-off, Gross MRP discount savings, and Authorised Signatory."
+      title: "Clean A4 Portrait Tax Invoices with HSN, CGST/SGST & Serials.",
+      desc: "Built for Indian retail counters: itemised serial numbers, warranty terms, exact 2-decimal GST math, whole-rupee round-off, optional MRP savings line, and Authorised Signatory."
     },
     thermal: {
       img: "05_thermal_bill.png",
       tag: "80MM & 58MM THERMAL SLIPS",
       title: "Instant counter receipts in one keypress.",
-      desc: "Switch cleanly between 58mm, 80mm thermal, and A4 PDF without changing settings. Includes item serials, GST summary, and total customer savings right on the slip."
+      desc: "Switch cleanly between 58mm, 80mm thermal, and A4 PDF without changing settings. Includes item serials, GST summary, and fast USB barcode scanner support right out of the box."
     },
     stickers: {
       img: "08_barcode_stickers.png",
       tag: "OFFLINE BARCODE & QR STICKERS",
       title: "Print shop-branded Code 128 or 2D QR labels for loose stock.",
-      desc: "Generate A4 label sheets or 50mm thermal sticker rolls 100% offline for unlabelled cables, chargers, and accessories — complete with SKU and MRP."
+      desc: "Generate A4 label sheets or 50mm thermal sticker rolls 100% offline for unlabelled cables, chargers, and accessories — complete with SKU, Sell Rate, and optional MRP."
     },
     lan: {
       img: "07_connect_phone_qr.png",
-      tag: "PRO · MULTI-PC LAN & PHONE QR",
+      tag: "PRO · MULTI-PC LAN, PHONE QR & CAMERA SCAN",
       title: "Connect Godown PCs and your phone over shop Wi-Fi — zero internet.",
-      desc: "Point your phone camera at the local QR code to check live sales, scan barcodes with your phone camera, or let a second counter PC bill directly into your Main PC."
+      desc: "Point your phone camera at the local QR code to check live sales, scan barcodes using your phone or webcam, or let a second counter PC bill directly into your Main PC."
     }
   };
 
@@ -304,7 +306,7 @@
     }
   }
 
-  // Helper: extract clean changelog bullets from GitHub Release markdown body
+  // Helper: extract clean changelog bullets from GitHub Release markdown body (limited count)
   function parseReleaseBullets(body) {
     if (!body) return [];
     const bullets = [];
@@ -319,10 +321,10 @@
       const m = line.match(/^[-*•]\s+(.+)$/);
       if (m) bullets.push(m[1].trim());
     }
-    return bullets.slice(0, 5);
+    return bullets.slice(0, MAX_BULLETS_PER_RELEASE);
   }
 
-  // 5. Auto-fetch GitHub Releases for version badges, direct .exe link, and Shipped Updates changelog
+  // 5. Auto-fetch GitHub Releases for version badges, direct .exe link, and concise Shipped Updates changelog
   fetch(RELEASES_LIST_API)
     .then((r) => (r.ok ? r.json() : null))
     .then((list) => {
@@ -345,11 +347,11 @@
         dlLink.textContent = `Download ${exeAsset.name} (${latestVer})`;
       }
 
-      // Auto-sync Shipped Updates section with live GitHub Releases
+      // Auto-sync Shipped Updates section with live GitHub Releases (capped to latest 3 releases, 3 highlights each)
       const changelogEl = document.getElementById("changelogList");
       if (changelogEl) {
         const frag = document.createDocumentFragment();
-        published.slice(0, 4).forEach((rel, idx) => {
+        published.slice(0, MAX_RELEASES_SHOWN).forEach((rel, idx) => {
           const ver = rel.tag_name.startsWith("v") ? rel.tag_name : `v${rel.tag_name}`;
           const rawTitle = (rel.name || ver).replace(/^K-Ledger\s+v?[\d.]+\s*[—–-]\s*/i, "").trim();
           const title = rawTitle && rawTitle.toLowerCase() !== ver.toLowerCase()
