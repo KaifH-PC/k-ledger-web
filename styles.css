@@ -526,15 +526,6 @@ button { font: inherit; cursor: pointer; }
   margin: 0;
 }
 
-.launch-tag {
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
 .price-figure {
   display: flex;
   align-items: baseline;
