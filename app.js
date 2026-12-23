@@ -34,31 +34,45 @@
   const SCREENS = {
     dashboard: {
       img: "01_dashboard.png",
-      tag: "LIVE DASHBOARD & GLOBAL SEARCH",
-      title: "Know today's sales, real profit, and alerts in one glance.",
-      desc: "Instant Cash/UPI/Card breakdown, live estimated profit margin, low-stock reorder watchlist, and live global search across items, serials, and bills — updated the second a voucher is saved."
+      tag: "LIVE DASHBOARD, ALERTS & GLOBAL SEARCH",
+      title: "Know today's sales, real profit, and expiry alerts in one glance.",
+      desc: "Instant Cash/UPI/Card breakdown, live estimated profit margin, low-stock reorder watchlist, hard batch expiry alerts, rack assignment (Alt+L), and global search across items, racks, serials, and bills."
+    },
+    banking: {
+      img: "09_bank_ledger.png",
+      tag: "OWNER-ONLY MULTI-BANK LEDGER & CHEQUE REGISTER",
+      title: "Track multiple bank accounts, UPI inflows, NEFT payouts, and cheques.",
+      desc: "Monitor CURRENT, SAVINGS, and OD accounts side by side with dedicated B2C Collections, B2B Banking, and Cheque Register tabs — plus 1-click Deposit to Bank for counter cash transfers."
+    },
+    gst: {
+      img: "10_gst_returns.png",
+      tag: "CA-READY GSTR-1 V2.2 & PURCHASE REGISTER (GSTR-2B)",
+      title: "Export official Government GST Offline Tool Excel workbooks in one click.",
+      desc: "Generate complete 9-sheet GSTR-1 V2.2 (.xlsx) files with pre-export HSN and GSTIN readiness warnings, plus a separate Purchase Register (GSTR-2B) workbook for instant ITC reconciliation."
     },
     suppliers: {
       img: "02_suppliers_payables.png",
       tag: "OWNER-ONLY SUPPLIERS & BILL-WISE ENTRY",
       title: "Track wholesaler bills, payouts, and pending balances in Tally style.",
-      desc: "Switch between Bill-Wise and Item-Wise purchase entry (Ctrl+H) with duplicate supplier bill blocking, compare Total Bought vs. Paid vs. Left to Pay, and open any party's Khata ledger in one click."
+      desc: "Switch between Bill-Wise and Item-Wise purchase entry (Ctrl+H) with duplicate supplier bill blocking, switch charts between Bar and Pie views, and open any party's Khata ledger in one click."
     },
     stock: {
       img: "03_stock_catalog.png",
-      tag: "MULTI-GODOWN, SERIALS & COUNTER PRIVACY",
+      tag: "MULTI-GODOWN, SERIALS, RACKS & COUNTER PRIVACY",
       title: "Split Shop Floor and Godown stock with per-unit Serial/IMEI tracking.",
-      desc: "Move stock silently between Shop Floor and Godown (Alt+F7), quote customers using clear Sell Rates while keeping Min Rate and Stock Valuation locked to the Owner, and toggle MRP on or off in Settings."
+      desc: "Move stock silently (Alt+M), organize shelves in the 2-Panel Rack Manager (Alt+L), quote customers using clear Sell Rates while keeping Min Rate and Stock Valuation locked to the Owner."
     },
     repairs: {
       img: "04_repair_desk.png",
       tag: "CUSTOMER REPAIR DESK & HISTORY",
       title: "Isolated repair jobs with shop-stock parts and returning customer history.",
-      desc: "Log incoming devices with accessories, shelf location, and advance payments. Pull replacement parts straight from shop stock with atomic deduction, filter by date range, and view past repairs for returning customers automatically."
+      desc: "Log incoming devices with accessories, shelf location, and advance payments. Pull replacement parts from shop stock with atomic deduction and auto-restore, and track delivered jobs as Repair Sales."
     },
     a4: {
       img: "06_a4_gst_invoice.png",
       imgAlt: "06b_a4_gst_invoice_totals.png",
+      altLabelOpen: "Show Scrolled Totals & Signatory ↓",
+      altLabelClose: "Show Top Buyer & Line Items ↑",
       tag: "CLASSIC INDIAN A4 GST INVOICE",
       title: "Clean A4 Portrait Tax Invoices with HSN, CGST/SGST & Serials.",
       desc: "Built for Indian retail counters: itemised serial numbers, warranty terms, exact 2-decimal GST math, whole-rupee round-off, optional MRP savings line, and Authorised Signatory."
@@ -71,9 +85,12 @@
     },
     stickers: {
       img: "08_barcode_stickers.png",
-      tag: "OFFLINE BARCODE & QR STICKERS",
-      title: "Print shop-branded Code 128 or 2D QR labels for loose stock.",
-      desc: "Generate A4 label sheets or 50mm thermal sticker rolls 100% offline for unlabelled cables, chargers, and accessories — complete with SKU, Sell Rate, and optional MRP."
+      imgAlt: "08b_rack_labels.png",
+      altLabelOpen: "Show Scannable Rack Labels (R1–R3) →",
+      altLabelClose: "Show Mall-Style Retail Product Tags ←",
+      tag: "OFFLINE RETAIL TAGS, CODE ONLY & RACK LABELS (Alt+B)",
+      title: "Print leak-free Mall-Style product tags and scannable RACK shelf labels.",
+      desc: "Choose between customer-facing Retail Tags (shop name, category, MRP, 1D/2D barcode) or clean Code Only stickers — plus scannable RACK:<CODE> shelf stickers that jump straight to rack stock on scan."
     },
     lan: {
       img: "07_connect_phone_qr.png",
@@ -88,9 +105,9 @@
   const tagEl = document.getElementById("activeScreenTag");
   const titleEl = document.getElementById("activeScreenTitle");
   const descEl = document.getElementById("activeScreenDesc");
-  const a4Wrap = document.getElementById("a4ToggleWrap");
-  const a4Btn = document.getElementById("toggleA4View");
-  let a4Scrolled = false;
+  const altWrap = document.getElementById("screenToggleWrap");
+  const altBtn = document.getElementById("toggleAltView");
+  let showingAlt = false;
 
   const tabOrder = Array.from(tabBtns).map((b) => b.dataset.tab);
   let activeIdx = 0;
@@ -109,7 +126,7 @@
       b.setAttribute("aria-selected", String(isCurrent));
     });
 
-    a4Scrolled = false;
+    showingAlt = false;
     imgEl.style.transition = "opacity 0.22s ease";
     imgEl.style.opacity = "0.35";
     setTimeout(() => {
@@ -122,26 +139,26 @@
     titleEl.textContent = data.title;
     descEl.textContent = data.desc;
 
-    if (key === "a4") {
-      a4Wrap.hidden = false;
-      a4Btn.textContent = "Show Scrolled Totals & Signatory ↓";
-    } else {
-      a4Wrap.hidden = true;
+    if (data.imgAlt && altWrap && altBtn) {
+      altWrap.hidden = false;
+      altBtn.textContent = data.altLabelOpen || "Show Alternate View →";
+    } else if (altWrap) {
+      altWrap.hidden = true;
     }
   }
 
-  function scheduleAuto(delayMs = 4500) {
+  function scheduleAuto(delayMs = 4800) {
     clearTimeout(autoTimer);
     autoTimer = setTimeout(() => {
       if (!isPaused) showTab((activeIdx + 1) % tabOrder.length);
-      scheduleAuto(4500);
+      scheduleAuto(4800);
     }, delayMs);
   }
 
   tabBtns.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
       showTab(idx);
-      scheduleAuto(8000);
+      scheduleAuto(9000);
     });
   });
 
@@ -149,19 +166,22 @@
   if (stageEl) {
     stageEl.addEventListener("mouseenter", () => { isPaused = true; });
     stageEl.addEventListener("mouseleave", () => { isPaused = false; });
-    stageEl.addEventListener("touchstart", () => { scheduleAuto(8000); }, { passive: true });
+    stageEl.addEventListener("touchstart", () => { scheduleAuto(9000); }, { passive: true });
   }
 
-  if (tabOrder.length > 1) scheduleAuto(4500);
+  if (tabOrder.length > 1) scheduleAuto(4800);
 
-  if (a4Btn) {
-    a4Btn.addEventListener("click", () => {
-      a4Scrolled = !a4Scrolled;
-      imgEl.src = a4Scrolled ? SCREENS.a4.imgAlt : SCREENS.a4.img;
-      a4Btn.textContent = a4Scrolled
-        ? "Show Top Buyer & Line Items ↑"
-        : "Show Scrolled Totals & Signatory ↓";
-      scheduleAuto(8000);
+  if (altBtn) {
+    altBtn.addEventListener("click", () => {
+      const key = tabOrder[activeIdx];
+      const data = SCREENS[key];
+      if (!data || !data.imgAlt) return;
+      showingAlt = !showingAlt;
+      imgEl.src = showingAlt ? data.imgAlt : data.img;
+      altBtn.textContent = showingAlt
+        ? (data.altLabelClose || "Show Primary View ←")
+        : (data.altLabelOpen || "Show Alternate View →");
+      scheduleAuto(9000);
     });
   }
 
@@ -276,7 +296,6 @@
     });
   }
 
-  // Helper: safely render inline **bold** and `code` inside a DOM element
   function appendFormattedText(parent, text) {
     const tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g;
     let last = 0;
@@ -306,7 +325,6 @@
     }
   }
 
-  // Helper: extract clean changelog bullets from GitHub Release markdown body (limited count)
   function parseReleaseBullets(body) {
     if (!body) return [];
     const bullets = [];
@@ -324,7 +342,6 @@
     return bullets.slice(0, MAX_BULLETS_PER_RELEASE);
   }
 
-  // 5. Auto-fetch GitHub Releases for version badges, direct .exe link, and concise Shipped Updates changelog
   fetch(RELEASES_LIST_API)
     .then((r) => (r.ok ? r.json() : null))
     .then((list) => {
@@ -347,7 +364,6 @@
         dlLink.textContent = `Download ${exeAsset.name} (${latestVer})`;
       }
 
-      // Auto-sync Shipped Updates section with live GitHub Releases (capped to latest 3 releases, 3 highlights each)
       const changelogEl = document.getElementById("changelogList");
       if (changelogEl) {
         const frag = document.createDocumentFragment();
@@ -401,7 +417,5 @@
         changelogEl.appendChild(frag);
       }
     })
-    .catch(() => {
-      // Fallback keeps static HTML changelog & latest GitHub Releases page cleanly
-    });
+    .catch(() => {});
 })();
