@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaifh-pc.github.io/k-ledger-web/sitemap.xml
