@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>K-Ledger — Complete Operator &amp; Training Handbook</title>
+  <link rel="icon" href="https://kaifh-pc.github.io/k-ledger-web/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hb-hero {
+      padding: 112px 0 42px;
+      background: var(--bg-warm);
+      border-bottom: 1px solid var(--border);
+    }
+    .hb-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin: 10px 0 12px;
+    }
+    .hb-meta { font-size: 13px; color: var(--ink-muted); margin: 0 0 20px; }
+    .hb-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 44px;
+      padding: 48px 0 88px;
+      align-items: start;
+    }
+    .hb-toc {
+      position: sticky;
+      top: 90px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      font-size: 13.5px;
+    }
+    .hb-toc-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+    .hb-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .hb-toc a { color: var(--ink-secondary); display: block; line-height: 1.4; }
+    .hb-toc a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .hb-content { min-width: 0; }
+    .hb-section {
+      padding: 0 0 40px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 88px;
+    }
+    .hb-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .hb-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 2.6vw, 26px);
+      letter-spacing: -0.02em;
+      margin: 6px 0 14px;
+    }
+    .hb-section h3 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      margin: 22px 0 8px;
+      color: var(--ink);
+    }
+    .hb-section p, .hb-section li {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+    .hb-section ul, .hb-section ol { padding-left: 20px; margin: 8px 0 14px; }
+    .hb-section li { margin-bottom: 7px; }
+    .hb-section code, .hb-table code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+    .hb-note {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .hb-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .hb-table th, .hb-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .hb-table th {
+      font-family: var(--font-display);
+      font-size: 13px;
+      background: var(--bg-warm);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .hb-table td { color: var(--ink-secondary); }
+    .hb-toc a.active { color: var(--accent); font-weight: 600; }
+    .hb-toc a { transition: color 0.16s ease; }
+    @media (max-width: 900px) {
+      .hb-layout { grid-template-columns: 1fr; gap: 28px; }
+      .hb-toc { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="icon.png" alt="K-Ledger" class="brand-icon" width="32" height="32" />
+        <span class="brand-name">K-Ledger</span>
+        <span class="version-pill mono"><span data-version-badge>Latest</span> Handbook</span>
+      </a>
+
+      <div class="header-actions no-print">
+        <button type="button" class="btn btn-primary btn-sm" id="printHandbookBtn">Print / Save PDF</button>
+        <a href="index.html" class="btn btn-outline btn-sm">&larr; Main Site</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hb-hero">
+    <div class="container">
+      <p class="section-kicker mono">COMPLETE OPERATOR &amp; TRAINING MANUAL</p>
+      <h1>How every workflow in K-Ledger works.</h1>
+      <p class="hb-meta mono">Step-by-step data entry, role rules, shortcuts, GST preparation, repairs, backups &amp; FY renewals.</p>
+    </div>
+  </section>
+
+  <main class="container hb-layout">
+    <aside class="hb-toc" aria-label="Handbook Contents">
+      <p class="hb-toc-title">CONTENTS</p>
+      <ul>
+        <li><a href="#setup">01. First-Run Setup &amp; Roles</a></li>
+        <li><a href="#catalog">02. Catalog, Serials &amp; Racks</a></li>
+        <li><a href="#sales">03. Sales, Edit Bill &amp; Quotes</a></li>
+        <li><a href="#purchases">04. Purchases, Suppliers &amp; Bank</a></li>
+        <li><a href="#repairs">05. Multi-Trade Repair Desk</a></li>
+        <li><a href="#reminders">06. Reminders &amp; Credit Alerts</a></li>
+        <li><a href="#gst">07. GSTR-1 / 2B / 3B Workflow</a></li>
+        <li><a href="#printers">08. Printers, Stickers &amp; LAN</a></li>
+        <li><a href="#backups">09. Backups &amp; FY Licensing</a></li>
+        <li><a href="#shortcuts">10. Complete Shortcuts Table</a></li>
+      </ul>
+    </aside>
+
+    <div class="hb-content">
+
+      <!-- 01 -->
+      <section class="hb-section" id="setup">
+        <p class="section-kicker mono">01 / FIRST-RUN SETUP, ROLES &amp; RECOVERY</p>
+        <h2>Getting a new shop counter running in 5 minutes</h2>
+        <ol>
+          <li><strong>Install &amp; Launch:</strong> Run <code>K-Ledger Setup.exe</code> (Windows 10/11 64-bit). On SmartScreen, click <em>More info &rarr; Run anyway</em>. Every fresh PC starts with a full 30-day Pro trial automatically.</li>
+          <li><strong>Onboarding Wizard:</strong> Choose either <em>New Shop Setup</em> (enter Shop Name, GSTIN/Non-GST mode, State/Place of Supply, Phone, and create the primary <code>OWNER</code> account) or <em>Restore from <code>.klbak</code></em> if migrating from an older PC.</li>
+          <li><strong>Save the Owner Recovery Key:</strong> Immediately open <strong>Owner Settings (<code>Alt+7</code>) &rarr; Users / Security</strong> and print or store the Owner Recovery Slip. If the Owner forgets their password later, they can reset it offline using the Recovery Key or a single-use developer challenge code (<code>KRES</code>).</li>
+        </ol>
+
+        <h3>Role-Based Access Matrix</h3>
+        <table class="hb-table">
+          <thead>
+            <tr><th>Area / Action</th><th>OWNER</th><th>MANAGER (Pro)</th><th>STAFF</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>New Sale (<code>F8</code>), Quotations (<code>F10</code>), Repairs (<code>Alt+3</code>)</td><td>Full</td><td>Full</td><td>Full (price floor enforced)</td></tr>
+            <tr><td>Atomic <code>Edit Bill</code> on Sales</td><td>Full (incl. Date)</td><td>Full (no Date edit)</td><td>Allowed (no Date, Min Rate enforced)</td></tr>
+            <tr><td>Delete Sales Bill</td><td>Direct delete</td><td>Direct delete</td><td>Blocked (403)</td></tr>
+            <tr><td>Delete Non-Sales Vouchers (Purchase / Transfer / Opening)</td><td>Allowed</td><td>Blocked</td><td>Blocked</td></tr>
+            <tr><td>Below-Cost / Below Min-Rate Sale</td><td>Warning + Override</td><td>Warning + Override</td><td>Hard blocked</td></tr>
+            <tr><td>Dashboard Credit Pending Alerts</td><td>Visible</td><td>Visible</td><td>Hidden (never fetched)</td></tr>
+            <tr><td>Buy Cost, Outsource Cost, Stock Valuation, Analytics</td><td>Visible</td><td>Restricted</td><td>Hidden</td></tr>
+            <tr><td>Suppliers Khata (<code>Alt+5</code>), Bank Ledger (<code>Alt+6</code>), GST (<code>Ctrl+7</code>), Settings (<code>Alt+7</code>)</td><td>Full</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 02 -->
+      <section class="hb-section" id="catalog">
+        <p class="section-kicker mono">02 / CATALOG, SERIALS, MULTI-GODOWN &amp; RACKS</p>
+        <h2>Entering stock cleanly from day one</h2>
+        <ul>
+          <li><strong>Quick-Create Item (<code>Alt+C</code>):</strong> Add Item Name, SKU/Barcode, Category, HSN/SAC code, GST %, Unit, asking <strong>Sell Rate</strong>, optional <strong>MRP</strong> (can be toggled in Settings), and hidden Owner-only <strong>Min Rate</strong> floor.</li>
+          <li><strong>Bulk CSV Import:</strong> Inside <strong>Stock &amp; Serials (<code>Alt+2</code>)</strong>, use Bulk CSV Import to load existing Excel/Tally product lists and opening stock quantities in one pass.</li>
+          <li><strong>Serialized / IMEI Items:</strong> Mark laptops, phones, printers, or spare parts as Serialized. Every unit is tracked end-to-end from Purchase &rarr; Godown &rarr; Shop Floor &rarr; Sale or Repair Part &rarr; Return via the Serial Lifecycle viewer.</li>
+          <li><strong>Batch &amp; Expiry Tracking:</strong> For items with expiry dates, K-Ledger enforces FEFO (First-Expired, First-Out) and hard-blocks billing expired batches. Monitor upcoming expiries anytime via <strong>Expiry Watchlist (<code>Alt+E</code>)</strong> and write off damaged/expired stock via <code>Alt+D</code>.</li>
+          <li><strong>Silent Stock Moves (<code>Alt+M</code> / <code>Alt+F7</code>):</strong> Transfer stock between Main Godown, extra Pro Godowns, and Shop Floor without cluttering sales/purchase ledgers.</li>
+          <li><strong>2-Panel Rack Manager (<code>Alt+L</code>):</strong> Assign shelf/bin codes (e.g., <code>R1-A</code>) in bulk by scanning items into a rack. Print scannable <code>RACK:&lt;CODE&gt;</code> stickers via <code>Alt+B</code> so scanning a shelf jumps straight to everything stored on it.</li>
+          <li><strong>Physical Stock Audit (<code>Alt+K</code> / <code>Ctrl+F7</code>):</strong> Count physical shelves against system stock and reconcile discrepancies with a clear audit trail.</li>
+        </ul>
+      </section>
+
+      <!-- 03 -->
+      <section class="hb-section" id="sales">
+        <p class="section-kicker mono">03 / SALES BILLING, ATOMIC EDIT BILL &amp; QUOTATIONS</p>
+        <h2>Fast counter billing without fear of mistakes</h2>
+        <h3>Creating a Sales Invoice (<code>F8</code>)</h3>
+        <ol>
+          <li>Press <code>F8</code> to open <strong>+ New Sale</strong>. Scan a barcode (repeat scans auto-increment quantity) or type to search items.</li>
+          <li>For serialized items, pick or scan exact Serial/IMEI numbers (auto-uppercased).</li>
+          <li><strong>Per-Item Warranty / Line Note:</strong> Enter an optional note under any item (e.g., <em>"With 2 Year Onsite Warranty Pack"</em>). It prints directly beneath the Item Name and Serial/IMEI on both A4 and 58mm/80mm receipts, and stays hidden when blank.</li>
+          <li>Choose payment mode — Cash, UPI, Card, Bank Transfer, Credit (Udhaar), or <strong>Split Payment</strong> (e.g., part UPI + part Cash). Press <code>Ctrl+S</code> or <code>Ctrl+Enter</code> to save &amp; print.</li>
+        </ol>
+
+        <h3>Atomic In-Place Edit Bill</h3>
+        <p>
+          Open any Sales bill from Dashboard or <strong>Bills &amp; Reports (<code>Alt+4</code>)</strong> and click <strong>Edit / Edit Bill</strong>. K-Ledger reopens the exact invoice screen while keeping the original <strong>Invoice Number</strong>, Proforma reference, and split-payment ledger intact. When saved, stock quantities and swapped serials are reversed and re-applied atomically.
+        </p>
+        <div class="hb-note">
+          <strong>Safety guards:</strong> Bills linked to a Credit Note, Customer Repair delivery, or partially paid Credit ledger are protected from destructive edits. Only the <code>OWNER</code> can change an invoice date.
+        </div>
+
+        <h3>Streamlined Sales Deletion</h3>
+        <p>
+          <code>OWNER</code> and <code>MANAGER</code> can delete Sales bills directly regardless of bill age (with atomic stock/serial restoration and clean bill-number reuse when deleting the latest invoice). <code>STAFF</code> cannot delete bills.
+        </p>
+
+        <h3>Quotations (<code>QT-</code>) &amp; Proforma Invoices (<code>PI-</code>) (<code>F10</code>)</h3>
+        <ul>
+          <li>Press <code>F10</code> to create an estimate. Both use Indian FY numbering (resetting 1 April), support Exclusive/Inclusive GST display, and print clean A4 documents.</li>
+          <li>Neither deducts stock nor enters GSTR-1/GSTR-3B. Quotations support an expiry date; Proformas can be converted into a real Sales Tax Invoice in 1 click from <strong>Bills &amp; Reports &rarr; Quotations (<code>Ctrl+3</code>)</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- 04 -->
+      <section class="hb-section" id="purchases">
+        <p class="section-kicker mono">04 / PURCHASES, SUPPLIERS KHATA &amp; BANK LEDGER</p>
+        <h2>Recording stock inward and reconciling shop money</h2>
+        <ul>
+          <li><strong>Bill-Wise vs. Item-Wise Purchase (<code>F9</code>, toggle <code>Ctrl+H</code>):</strong> Enter distributor invoices in Tally-style Bill-Wise mode or Item-Wise mode. K-Ledger automatically blocks duplicate supplier invoice numbers for the same party.</li>
+          <li><strong>Suppliers &amp; Payables (<code>Alt+5</code>, Owner-only):</strong> View pending wholesaler balances, record payouts, store multiple Supplier Bank A/Cs &amp; UPI IDs (Pro), compare spend via Bar/Pie charts, and draft 1-click reorder messages.</li>
+          <li><strong>Multi-Bank Ledger &amp; Cheque Register (<code>Alt+6</code>, Owner-only):</strong> Track CURRENT, SAVINGS, and OD accounts across <em>B2C Collections</em>, <em>B2B Banking</em>, and <em>Cheque Register</em> (Pending / Cleared / Bounced). Use <strong>Deposit to Bank</strong> when moving counter cash into a bank account.</li>
+        </ul>
+      </section>
+
+      <!-- 05 -->
+      <section class="hb-section" id="repairs">
+        <p class="section-kicker mono">05 / MULTI-TRADE CUSTOMER REPAIR DESK (Alt+3)</p>
+        <h2>Running a workshop from intake to delivery</h2>
+        <h3>1. Customize for Any Trade (Owner Settings &rarr; Modules &amp; Repair Config)</h3>
+        <p>
+          When Customer Repairs is enabled, <strong>Customize Repair Desk</strong> lets the Owner pick an industry preset — <em>Computer &amp; Printer</em>, <em>Mobile &amp; Tablet</em>, <em>Home Appliances</em>, <em>Auto / Two-Wheeler</em>, <em>Watch &amp; General</em>, or <em>Custom</em>. It dynamically renames Primary ID (Serial/IMEI/Reg No.), Storage Shelf labels, toggles Device PIN / Intake Photos / 3rd-Party Outsource fields, and lets you reorder drag-and-drop chips for Device Types, Accessories, and Quick Services.
+        </p>
+
+        <h3>2. Queue: List | Board View</h3>
+        <ul>
+          <li>Switch freely between dense <strong>List</strong> view and drag-and-drop <strong>Kanban Board</strong> columns (Received &rarr; Diagnosing &rarr; Waiting for Parts &rarr; Ready &rarr; Delivered).</li>
+          <li>Jobs with &#8377;0 billed display a neutral <em>Not Billed</em> badge (estimates never distort pending receivables). Selecting <em>Delivered</em> redirects cleanly to final handover &amp; payment.</li>
+        </ul>
+
+        <h3>3. Manage Repair Workbench</h3>
+        <ul>
+          <li>Toggle between normal modal and edge-to-edge full-screen maximized mode (remembers your preference).</li>
+          <li><strong>Unified Parts &amp; Labor Lines:</strong> Pull parts directly from Shop Stock (atomic deduction + auto-restore on removal, Staff price floor enforced) or add custom parts &amp; service labor lines with per-line warranty presets or custom days.</li>
+          <li><strong>Cost Privacy &amp; Technician Guard:</strong> Buy Cost and 3rd-Party Outsource Cost are hidden from <code>STAFF</code>. Active user accounts can be assigned by anyone; free-text custom technician names are restricted to <code>OWNER</code> and <code>MANAGER</code>.</li>
+          <li><strong>Local Intake Photos:</strong> Attach up to 6 condition photos (JPEG/PNG/WebP) per job. Stored locally outside SQLite, excluded from <code>.klbak</code> backups, and auto-deleted on Delivery, Returned Unrepairable, or Job Deletion.</li>
+          <li><strong>History &amp; Printing:</strong> Check past visits by Serial/IMEI via <em>Repair History</em>, inspect the full <em>Audit Log</em>, and print Claim Slips or Final Delivery Receipts (prints Work Done Summary &amp; line warranties; never prints Internal Diagnostic Notes).</li>
+        </ul>
+      </section>
+
+      <!-- 06 -->
+      <section class="hb-section" id="reminders">
+        <p class="section-kicker mono">06 / CUSTOMER REMINDERS &amp; CREDIT PENDING ALERTS</p>
+        <h2>Following up on ready repairs and overdue Udhaar</h2>
+        <ul>
+          <li><strong>1-Click Manual Reminders (Included in Standard &amp; Pro):</strong> Open any repair job or overdue credit customer and click <strong>Notify / Remind</strong> to generate a short, polite shop message for WhatsApp, SMS, or Email. Supports <em>Copy &amp; Log</em> so every follow-up is recorded in the reminder history.</li>
+          <li><strong>Dashboard Credit Pending Alerts (Owner &amp; Manager only):</strong> Configure the overdue threshold in <em>Settings &rarr; Modules &amp; Repair Config</em> (30 Days, 6 Months / 180 Days, or Custom days). Displays real remaining balances after partial payments with a 1-click jump to the Credit Ledger or manual reminder modal. Never shown to <code>STAFF</code>.</li>
+          <li><strong>PRO &middot; COMING SOON:</strong> Scheduled automated WhatsApp/SMS reminders and AI voice follow-up calls for unclaimed repairs and overdue credits.</li>
+        </ul>
+      </section>
+
+      <!-- 07 -->
+      <section class="hb-section" id="gst">
+        <p class="section-kicker mono">07 / CA-READY 3-RETURN GST WORKFLOW (Ctrl+7)</p>
+        <h2>Monthly &amp; quarterly CA handoff in 3 steps</h2>
+        <ol>
+          <li>Open <strong>Bills &amp; Reports (<code>Alt+4</code>) &rarr; GST Returns (<code>Ctrl+7</code>)</strong> (Owner-only) and select the month or quarter.</li>
+          <li><strong>Review Readiness Warnings:</strong> Fix any highlighted missing HSN/SAC codes, malformed GSTINs, or missing Place of Supply before exporting.</li>
+          <li><strong>Export All 3 Workbooks (.xlsx):</strong>
+            <ul>
+              <li><strong>GSTR-1 V2.2:</strong> 9 official sheets (<code>b2b</code>, <code>b2cl</code>, <code>b2cs</code>, <code>cdnr</code>, <code>cdnur</code>, <code>exemp</code>, <code>hsn</code>, <code>docs</code>) ready for the Government GST Offline Tool.</li>
+              <li><strong>GSTR-2B Purchase Register:</strong> Supplier-wise inward bills with CGST/SGST/IGST splits for ITC verification against the portal's GSTR-2B.</li>
+              <li><strong>GSTR-3B Summary:</strong> Consolidated Tables <code>3.1</code>, <code>3.2</code>, <code>4</code>, and <code>6.1</code> showing outward tax, eligible ITC, and net tax payable.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 08 -->
+      <section class="hb-section" id="printers">
+        <p class="section-kicker mono">08 / DUAL PRINTERS, STICKERS &amp; MULTI-PC LAN</p>
+        <h2>Hardware setup on the shop floor</h2>
+        <ul>
+          <li><strong>Dual-Printer Routing:</strong> In <strong>Settings (<code>Alt+7</code>) &rarr; Printer</strong>, assign your A4 laser/inkjet printer and your 58mm/80mm thermal printer separately. Staff never have to change the Windows default printer.</li>
+          <li><strong>Barcode &amp; Rack Stickers (<code>Alt+B</code>):</strong> Print customer-facing Mall-Style Retail Tags (shop name, category, MRP, barcode), minimal Code Only labels, or scannable <code>RACK:&lt;CODE&gt;</code> shelf tags.</li>
+          <li><strong>Phone QR &amp; Multi-PC LAN (Pro):</strong> Connect the Main PC and secondary PCs/phones to the same shop Wi-Fi router (no internet needed). Open <em>Connect Phone</em> to scan the local QR code for live dashboard viewing or using a phone camera as a wireless barcode scanner.</li>
+        </ul>
+      </section>
+
+      <!-- 09 -->
+      <section class="hb-section" id="backups">
+        <p class="section-kicker mono">09 / ENCRYPTED BACKUPS &amp; INDIAN FY LICENSING</p>
+        <h2>Protecting shop data and handling April renewals</h2>
+        <ul>
+          <li><strong>Encrypted <code>.klbak</code> Backups:</strong> Configure an auto-backup folder (ideally a second drive or USB pen drive) under <strong>Settings &rarr; LAN &amp; Backups</strong>. Enable the End-of-Day Backup &amp; Exit prompt so staff take a 1-click snapshot before shutting down.</li>
+          <li><strong>Indian Financial Year Cycle (<code>1 Apr &ndash; 31 Mar</code>):</strong>
+            <ul>
+              <li><code>17 Mar &ndash; 31 Mar</code>: Amber pre-renewal reminder on Dashboard.</li>
+              <li><code>1 Apr &ndash; 15 Apr</code>: Orange 15-day grace period (billing continues normally).</li>
+              <li><code>16 Apr onwards</code>: Red FY-Locked state — new Sales, Purchases, Quotations, and Repair Jobs open in Read-Only mode for all roles until renewed. Past bills, reprints, <code>.klbak</code> backups, and GST exports stay 100% open.</li>
+            </ul>
+          </li>
+          <li><strong>Activating a Renewal:</strong> Owners go to <strong>Settings &rarr; License &amp; About</strong> (Manager/Staff can also enter a renewal key directly from the locked banner). Either paste the offline Ed25519 key (<code>KL-PRO-YYYY-03-31-...</code>) or click <strong>Check Online Renewal</strong> if online sync is enabled.</li>
+        </ul>
+      </section>
+
+      <!-- 10 -->
+      <section class="hb-section" id="shortcuts">
+        <p class="section-kicker mono">10 / KEYBOARD SHORTCUTS CHEAT SHEET</p>
+        <h2>Tally-style counter speed</h2>
+        <table class="hb-table">
+          <thead>
+            <tr><th>Shortcut</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>F1</code></td><td>Open Searchable Help, FAQs, About &amp; Guided Tour</td></tr>
+            <tr><td><code>/</code></td><td>Global Omnibox Search (Items, Serials, Racks, Bills, Repairs)</td></tr>
+            <tr><td><code>F8</code> / <code>F9</code> / <code>F10</code></td><td>+ New Sale / + New Purchase / + Quote or Proforma</td></tr>
+            <tr><td><code>Alt+1</code> &hellip; <code>Alt+7</code></td><td>Dashboard (1), Stock (2), Repairs (3), Bills &amp; Reports (4), Suppliers (5), Bank Ledger (6), Settings (7)</td></tr>
+            <tr><td><code>Alt+M</code> / <code>Alt+F7</code></td><td>Silent Move Stock (Godown &harr; Shop Floor)</td></tr>
+            <tr><td><code>Alt+L</code> / <code>Alt+B</code></td><td>2-Panel Rack Manager / Barcode &amp; Rack Stickers</td></tr>
+            <tr><td><code>Alt+C</code> / <code>Alt+E</code> / <code>Alt+D</code> / <code>Alt+R</code></td><td>Quick-Create Item / Expiry Watchlist / Write-Off / Customer Return</td></tr>
+            <tr><td><code>Alt+K</code> / <code>Ctrl+F7</code></td><td>Physical Stock Audit</td></tr>
+            <tr><td><code>Ctrl+H</code> (in Purchase)</td><td>Toggle Bill-Wise vs. Item-Wise Purchase Entry</td></tr>
+            <tr><td><code>Ctrl+3</code> / <code>Ctrl+7</code> (in Reports)</td><td>Saved Quotations &amp; Proformas / GST Returns (GSTR-1, 2B, 3B)</td></tr>
+            <tr><td><code>Alt+A</code> / <code>Ctrl+S</code> / <code>Ctrl+Enter</code></td><td>Add Line / Save Modal / Save &amp; Print (<code>Ctrl+Shift+Enter</code> Save &amp; Add Next)</td></tr>
+            <tr><td><code>Esc</code></td><td>Close topmost modal</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="icon.png" alt="K-Ledger" class="brand-icon" width="28" height="28" loading="lazy" decoding="async" />
+          <span class="brand-name">K-Ledger</span>
+        </div>
+        <p>Operator &amp; Training Reference &middot; <span data-version-badge>Latest</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="legal.html">Legal &amp; Terms</a>
+        <a href="vouchers.html">Verify Voucher</a>
+        <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

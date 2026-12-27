@@ -2,7 +2,11 @@
   const OWNER_EMAIL = "kaif5.kh@gmail.com";
   const RELEASES_LIST_API = "https://api.github.com/repos/KaifH-PC/k-ledger-web/releases?per_page=5";
   const MAX_RELEASES_SHOWN = 3;
-  const MAX_BULLETS_PER_RELEASE = 3;
+  const MAX_BULLETS_PER_RELEASE = 4;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Ensure js-ready is set even on subpages without inline head snippet
+  document.documentElement.classList.add("js-ready");
 
   // 1. Sticky header scroll state
   const header = document.getElementById("siteHeader");
@@ -30,95 +34,302 @@
     });
   }
 
-  // 3. Interactive Feature Screen Explorer
+  // 3. Weighted Scroll-Reveal Animations (IntersectionObserver)
+  const revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const revealObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      );
+      revealEls.forEach((el) => revealObs.observe(el));
+    }
+  }
+
+  // 4. Off-Screen Video Auto-Pause (Keeps Scrolling Smooth on Laptops & Phones)
+  const autoplayVideos = document.querySelectorAll("video[autoplay]");
+  if (autoplayVideos.length && "IntersectionObserver" in window) {
+    autoplayVideos.forEach((vid) => {
+      vid.dataset.autoPaused = "0";
+      vid.dataset.userPaused = "0";
+      vid.addEventListener("pause", () => {
+        if (vid.dataset.autoPaused !== "1") vid.dataset.userPaused = "1";
+      });
+      vid.addEventListener("play", () => {
+        vid.dataset.userPaused = "0";
+        vid.dataset.autoPaused = "0";
+      });
+    });
+
+    const vidObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            if (vid.dataset.userPaused !== "1" && vid.paused) {
+              vid.dataset.autoPaused = "0";
+              const p = vid.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          } else if (!vid.paused) {
+            vid.dataset.autoPaused = "1";
+            vid.pause();
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    autoplayVideos.forEach((vid) => vidObs.observe(vid));
+  }
+
+  // 5. Active Navbar Section Highlight + Handbook Sticky TOC Highlight
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const sectionMap = new Map();
+    navLinks.forEach((link) => {
+      const id = link.getAttribute("href").slice(1);
+      const sec = id && document.getElementById(id);
+      if (sec) sectionMap.set(sec, link);
+    });
+
+    if (sectionMap.size) {
+      const navObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((l) => l.classList.remove("active"));
+              const active = sectionMap.get(entry.target);
+              if (active) active.classList.add("active");
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+      );
+      sectionMap.forEach((_, sec) => navObs.observe(sec));
+    }
+  }
+
+  const tocLinks = Array.from(document.querySelectorAll('.hb-toc a[href^="#"]'));
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    const tocMap = new Map();
+    tocLinks.forEach((link) => {
+      const id = link.getAttribute("href").slice(1);
+      const sec = id && document.getElementById(id);
+      if (sec) tocMap.set(sec, link);
+    });
+
+    if (tocMap.size) {
+      const tocObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              tocLinks.forEach((l) => l.classList.remove("active"));
+              const active = tocMap.get(entry.target);
+              if (active) active.classList.add("active");
+            }
+          });
+        },
+        { rootMargin: "-18% 0px -65% 0px", threshold: 0 }
+      );
+      tocMap.forEach((_, sec) => tocObs.observe(sec));
+    }
+  }
+
+  // Handbook Print / Save PDF button
+  const printBtn = document.getElementById("printHandbookBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => window.print());
+  }
+
+  // 6. Smooth Accessible FAQ Accordion
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      const isOpen = item.classList.contains("is-open");
+      item.classList.toggle("is-open", !isOpen);
+      trigger.setAttribute("aria-expanded", String(!isOpen));
+    });
+  });
+
+  // 7. Interactive Screen Explorer (Locked Stage, Multi-View Chips, Prev/Next + Arrow Keys)
   const SCREENS = {
     dashboard: {
-      img: "01_dashboard.png",
-      tag: "LIVE DASHBOARD, ALERTS & GLOBAL SEARCH",
-      title: "Know today's sales, real profit, and expiry alerts in one glance.",
-      desc: "Instant Cash/UPI/Card breakdown, live estimated profit margin, low-stock reorder watchlist, hard batch expiry alerts, rack assignment (Alt+L), and global search across items, racks, serials, and bills."
-    },
-    banking: {
-      img: "09_bank_ledger.png",
-      tag: "OWNER-ONLY MULTI-BANK LEDGER & CHEQUE REGISTER",
-      title: "Track multiple bank accounts, UPI inflows, NEFT payouts, and cheques.",
-      desc: "Monitor CURRENT, SAVINGS, and OD accounts side by side with dedicated B2C Collections, B2B Banking, and Cheque Register tabs — plus 1-click Deposit to Bank for counter cash transfers."
-    },
-    gst: {
-      img: "10_gst_returns.png",
-      tag: "CA-READY GSTR-1 V2.2 & PURCHASE REGISTER (GSTR-2B)",
-      title: "Export official Government GST Offline Tool Excel workbooks in one click.",
-      desc: "Generate complete 9-sheet GSTR-1 V2.2 (.xlsx) files with pre-export HSN and GSTIN readiness warnings, plus a separate Purchase Register (GSTR-2B) workbook for instant ITC reconciliation."
-    },
-    suppliers: {
-      img: "02_suppliers_payables.png",
-      tag: "OWNER-ONLY SUPPLIERS & BILL-WISE ENTRY",
-      title: "Track wholesaler bills, payouts, and pending balances in Tally style.",
-      desc: "Switch between Bill-Wise and Item-Wise purchase entry (Ctrl+H) with duplicate supplier bill blocking, switch charts between Bar and Pie views, and open any party's Khata ledger in one click."
-    },
-    stock: {
-      img: "03_stock_catalog.png",
-      tag: "MULTI-GODOWN, SERIALS, RACKS & COUNTER PRIVACY",
-      title: "Split Shop Floor and Godown stock with per-unit Serial/IMEI tracking.",
-      desc: "Move stock silently (Alt+M), organize shelves in the 2-Panel Rack Manager (Alt+L), quote customers using clear Sell Rates while keeping Min Rate and Stock Valuation locked to the Owner."
+      tag: "LIVE DASHBOARD, CREDIT ALERTS & GLOBAL SEARCH (Alt+1)",
+      title: "Track today's sales, real profit, overdue credits, and expiry alerts at a glance.",
+      desc: "Instant Cash/UPI/Card breakdown, live estimated profit margin, Owner & Manager Credit Pending Alerts (30d / 6m / Custom) with manual WhatsApp/SMS/Email follow-ups, batch expiry alerts, and global omnibox search (/).",
+      views: [
+        { src: "01_dashboard.webp", label: "Light Mode", dark: false },
+        { src: "01b_dashboard_dark.webp", label: "Dark Mode", dark: true }
+      ]
     },
     repairs: {
-      img: "04_repair_desk.png",
-      tag: "CUSTOMER REPAIR DESK & HISTORY",
-      title: "Isolated repair jobs with shop-stock parts and returning customer history.",
-      desc: "Log incoming devices with accessories, shelf location, and advance payments. Pull replacement parts from shop stock with atomic deduction and auto-restore, and track delivered jobs as Repair Sales."
+      tag: "UNIVERSAL MULTI-TRADE REPAIR DESK (Alt+3)",
+      title: "Switch between Kanban Board, List views, and 5 customizable industry presets.",
+      desc: "Track jobs across Received, Diagnosing, Waiting, In Repair, Ready, and Delivered with assigned technicians, shelf locations, local condition photos, unified Parts & Labor, and Serial/IMEI service history.",
+      views: [
+        { src: "04_repair_board.webp", label: "Kanban Board", dark: false },
+        { src: "04b_repair_list.webp", label: "List (Light)", dark: false },
+        { src: "04c_repair_list_dark.webp", label: "List (Dark)", dark: true },
+        { src: "04g_repair_settings.webp", label: "Trade Presets & Alerts", dark: false }
+      ]
     },
-    a4: {
-      img: "06_a4_gst_invoice.png",
-      imgAlt: "06b_a4_gst_invoice_totals.png",
-      altLabelOpen: "Show Scrolled Totals & Signatory ↓",
-      altLabelClose: "Show Top Buyer & Line Items ↑",
-      tag: "CLASSIC INDIAN A4 GST INVOICE",
-      title: "Clean A4 Portrait Tax Invoices with HSN, CGST/SGST & Serials.",
-      desc: "Built for Indian retail counters: itemised serial numbers, warranty terms, exact 2-decimal GST math, whole-rupee round-off, optional MRP savings line, and Authorised Signatory."
+    gst: {
+      tag: "CA-READY GSTR-1 V2.2, GSTR-2B & GSTR-3B SUITE (Ctrl+7)",
+      title: "Complete 3-return GST compliance offline — ready for your CA in one click.",
+      desc: "Export official 9-sheet GSTR-1 V2.2 (.xlsx) workbooks, GSTR-2B Purchase Registers for ITC matching, and GSTR-3B net liability summaries (Tables 3.1, 3.2, 4, 6.1) with pre-export HSN and GSTIN checks.",
+      views: [
+        { src: "10_gst_returns.webp", label: "Light Mode", dark: false },
+        { src: "10b_gst_returns_dark.webp", label: "Dark Mode", dark: true }
+      ]
+    },
+    billing: {
+      tag: "INDIAN A4 GST INVOICES, ATOMIC EDIT BILL & ESTIMATES (F10)",
+      title: "Clean A4 Tax Invoices with per-item warranties, plus quotations & proforma invoices.",
+      desc: "Print HSN, CGST/SGST/IGST, serial numbers, and per-item warranty notes. Fix counter mistakes anytime using Atomic Edit Bill, or issue non-accounting quotations (QT-) and proforma invoices (PI-) that stay excluded from GST until converted.",
+      views: [
+        { src: "06_a4_gst_invoice.webp", label: "A4 Invoice Top", dark: false },
+        { src: "06b_a4_gst_invoice_totals.webp", label: "Totals & Signatory", dark: false },
+        { src: "06c_quotation.webp", label: "Quotation (F10)", dark: false },
+        { src: "06d_proforma.webp", label: "Proforma (F10)", dark: false }
+      ]
     },
     thermal: {
-      img: "05_thermal_bill.png",
-      tag: "80MM & 58MM THERMAL SLIPS",
-      title: "Instant counter receipts in one keypress.",
-      desc: "Switch cleanly between 58mm, 80mm thermal, and A4 PDF without changing settings. Includes item serials, GST summary, and fast USB barcode scanner support right out of the box."
+      tag: "DUAL-PRINTER 80MM & 58MM THERMAL SLIPS",
+      title: "Dedicated thermal & A4 routing in one keypress — no Windows printer switching.",
+      desc: "Configure your thermal receipt printer and A4 laser/inkjet printer independently. Prints item serials, optional warranty notes, and GST summaries with USB barcode scanner support right out of the box.",
+      views: [
+        { src: "05_thermal_bill.webp", label: "80mm Thermal Slip", dark: false }
+      ]
+    },
+    analytics: {
+      tag: "PRO · REVENUE ANALYTICS, NET PROFIT & UNIFIED ACTIVITY LOG (Alt+4)",
+      title: "Daily, monthly & yearly Sales vs. Repair revenue — plus net profit after freight.",
+      desc: "Switch between Pie and Bar charts, track Sales and Repair revenue side by side with transport deductions, or audit every bill, return, move, and stock count from the Bills & Activity ledger.",
+      views: [
+        { src: "05b_revenue_analytics.webp", label: "Analytics (Pie)", dark: true },
+        { src: "05a_bills_activity.webp", label: "Bills & Activity", dark: true }
+      ]
+    },
+    suppliers: {
+      tag: "OWNER-ONLY SUPPLIERS, KHATA & PAYABLES (Alt+5)",
+      title: "Track wholesaler bills, payouts, and pending balances in Tally style.",
+      desc: "Switch between Bill-Wise and Item-Wise purchase entry (Ctrl+H) with duplicate bill blocking, compare supplier balances in Bar or Pie charts, store multiple bank/UPI accounts, and open any party's Khata ledger.",
+      views: [
+        { src: "02_suppliers_payables.webp", label: "Parties & Balances", dark: false },
+        { src: "02c_suppliers_bar.webp", label: "Bar Chart", dark: false },
+        { src: "02b_suppliers_pie.webp", label: "Pie Chart", dark: false }
+      ]
+    },
+    banking: {
+      tag: "OWNER-ONLY MULTI-BANK LEDGER & CHEQUE REGISTER (Alt+6)",
+      title: "Track multiple bank accounts, UPI inflows, NEFT payouts, and cheques.",
+      desc: "Monitor CURRENT, SAVINGS, and OD accounts side by side across B2C Collections, B2B Banking, and Cheque Register tabs — plus 1-click Deposit to Bank for counter cash transfers.",
+      views: [
+        { src: "09_bank_ledger.webp", label: "Bank Ledger", dark: false }
+      ]
+    },
+    stock: {
+      tag: "MULTI-GODOWN, SERIALS, RACKS & COUNTER PRIVACY (Alt+2)",
+      title: "Split Shop Floor and Godown stock with per-unit Serial/IMEI tracking.",
+      desc: "Move stock silently (Alt+M), organize shelves in the 2-Panel Rack Manager (Alt+L), enforce FEFO expiry blocks, and let Staff quote clear Sell Rates while keeping Min Rate floors and Valuation locked to the Owner.",
+      views: [
+        { src: "03_stock_catalog.webp", label: "Light Mode", dark: false },
+        { src: "03b_stock_catalog_dark.webp", label: "Dark Mode", dark: true }
+      ]
     },
     stickers: {
-      img: "08_barcode_stickers.png",
-      imgAlt: "08b_rack_labels.png",
-      altLabelOpen: "Show Scannable Rack Labels (R1–R3) →",
-      altLabelClose: "Show Mall-Style Retail Product Tags ←",
-      tag: "OFFLINE RETAIL TAGS, CODE ONLY & RACK LABELS (Alt+B)",
-      title: "Print leak-free Mall-Style product tags and scannable RACK shelf labels.",
-      desc: "Choose between customer-facing Retail Tags (shop name, category, MRP, 1D/2D barcode) or clean Code Only stickers — plus scannable RACK:<CODE> shelf stickers that jump straight to rack stock on scan."
-    },
-    lan: {
-      img: "07_connect_phone_qr.png",
-      tag: "PRO · MULTI-PC LAN, PHONE QR & CAMERA SCAN",
-      title: "Connect Godown PCs and your phone over shop Wi-Fi — zero internet.",
-      desc: "Point your phone camera at the local QR code to check live sales, scan barcodes using your phone or webcam, or let a second counter PC bill directly into your Main PC."
+      tag: "OFFLINE RETAIL TAGS, RACK LABELS & PHONE QR LAN (Alt+B)",
+      title: "Print leak-free Mall-Style product tags, rack labels, and connect phones over Wi-Fi.",
+      desc: "Generate customer-facing Retail Tags (shop name, category, MRP, 1D/2D barcode) and scannable RACK shelf labels — or scan the local LAN QR code to pair a second PC or phone camera barcode scanner offline.",
+      views: [
+        { src: "08_barcode_stickers.webp", label: "Product Tags", dark: true },
+        { src: "08b_rack_labels.webp", label: "Rack Labels", dark: false },
+        { src: "07_connect_phone_qr.webp", label: "Phone QR & LAN", dark: false }
+      ]
     }
   };
 
   const tabBtns = document.querySelectorAll(".tab-btn");
   const imgEl = document.getElementById("activeScreenImg");
+  const visualWrap = document.getElementById("screenVisualWrap");
   const tagEl = document.getElementById("activeScreenTag");
   const titleEl = document.getElementById("activeScreenTitle");
   const descEl = document.getElementById("activeScreenDesc");
-  const altWrap = document.getElementById("screenToggleWrap");
-  const altBtn = document.getElementById("toggleAltView");
-  let showingAlt = false;
+  const counterEl = document.getElementById("activeViewCounter");
+  const chipsWrap = document.getElementById("screenViewChips");
+  const prevBtn = document.getElementById("screenPrevBtn");
+  const nextBtn = document.getElementById("screenNextBtn");
 
   const tabOrder = Array.from(tabBtns).map((b) => b.dataset.tab);
   let activeIdx = 0;
+  let activeViewIdx = 0;
   let autoTimer = null;
   let isPaused = false;
+  let swapToken = 0;
 
-  function showTab(index) {
+  function applyImage(view, altText) {
+    if (!imgEl || !view) return;
+    const tok = ++swapToken;
+    if (visualWrap) visualWrap.classList.toggle("is-dark-bg", Boolean(view.dark));
+    imgEl.style.opacity = "0.28";
+    const loader = new Image();
+    loader.onload = () => {
+      if (tok !== swapToken) return;
+      imgEl.src = view.src;
+      imgEl.alt = altText;
+      imgEl.style.opacity = "1";
+    };
+    loader.onerror = () => {
+      if (tok !== swapToken) return;
+      imgEl.src = view.src;
+      imgEl.alt = altText;
+      imgEl.style.opacity = "1";
+    };
+    loader.src = view.src;
+  }
+
+  function renderChips(data) {
+    if (!chipsWrap || !counterEl) return;
+    chipsWrap.innerHTML = "";
+    const views = data.views || [];
+    if (views.length <= 1) {
+      counterEl.hidden = true;
+      return;
+    }
+    counterEl.hidden = false;
+    counterEl.textContent = `${activeViewIdx + 1} / ${views.length}`;
+    views.forEach((v, vi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "view-chip" + (vi === activeViewIdx ? " active" : "");
+      btn.textContent = v.label;
+      btn.addEventListener("click", () => {
+        activeViewIdx = vi;
+        applyImage(v, `${data.title} — ${v.label}`);
+        renderChips(data);
+        scheduleAuto(11000);
+      });
+      chipsWrap.appendChild(btn);
+    });
+  }
+
+  function showTab(index, viewIndex = 0) {
     const key = tabOrder[index];
     const data = SCREENS[key];
-    if (!data) return;
+    if (!data || !imgEl || !tagEl || !titleEl || !descEl) return;
     activeIdx = index;
+    activeViewIdx = Math.max(0, Math.min(data.views.length - 1, viewIndex));
 
     tabBtns.forEach((b, i) => {
       const isCurrent = i === index;
@@ -126,73 +337,85 @@
       b.setAttribute("aria-selected", String(isCurrent));
     });
 
-    showingAlt = false;
-    imgEl.style.transition = "opacity 0.22s ease";
-    imgEl.style.opacity = "0.35";
-    setTimeout(() => {
-      imgEl.src = data.img;
-      imgEl.alt = data.title;
-      imgEl.style.opacity = "1";
-    }, 110);
-
+    const v = data.views[activeViewIdx];
+    applyImage(v, `${data.title} — ${v.label}`);
     tagEl.textContent = data.tag;
     titleEl.textContent = data.title;
     descEl.textContent = data.desc;
-
-    if (data.imgAlt && altWrap && altBtn) {
-      altWrap.hidden = false;
-      altBtn.textContent = data.altLabelOpen || "Show Alternate View →";
-    } else if (altWrap) {
-      altWrap.hidden = true;
-    }
+    renderChips(data);
   }
 
-  function scheduleAuto(delayMs = 4800) {
+  function scheduleAuto(delayMs = 6000) {
     clearTimeout(autoTimer);
+    if (tabOrder.length <= 1) return;
     autoTimer = setTimeout(() => {
-      if (!isPaused) showTab((activeIdx + 1) % tabOrder.length);
-      scheduleAuto(4800);
+      if (!isPaused) showTab((activeIdx + 1) % tabOrder.length, 0);
+      scheduleAuto(6000);
     }, delayMs);
   }
 
-  tabBtns.forEach((btn, idx) => {
-    btn.addEventListener("click", () => {
-      showTab(idx);
-      scheduleAuto(9000);
-    });
-  });
+  if (tabBtns.length && imgEl) {
+    // Initialize chips on first load
+    const initData = SCREENS[tabOrder[0]];
+    if (initData) renderChips(initData);
 
-  const stageEl = document.querySelector(".screen-stage");
-  if (stageEl) {
-    stageEl.addEventListener("mouseenter", () => { isPaused = true; });
-    stageEl.addEventListener("mouseleave", () => { isPaused = false; });
-    stageEl.addEventListener("touchstart", () => { scheduleAuto(9000); }, { passive: true });
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        showTab(idx, 0);
+        scheduleAuto(11000);
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        showTab((activeIdx - 1 + tabOrder.length) % tabOrder.length, 0);
+        scheduleAuto(11000);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        showTab((activeIdx + 1) % tabOrder.length, 0);
+        scheduleAuto(11000);
+      });
+    }
+
+    const stageEl = document.querySelector(".screen-stage");
+    if (stageEl) {
+      stageEl.addEventListener("mouseenter", () => { isPaused = true; });
+      stageEl.addEventListener("mouseleave", () => { isPaused = false; });
+      stageEl.addEventListener("touchstart", () => { scheduleAuto(11000); }, { passive: true });
+    }
+
+    // Keyboard Left/Right navigation when explorer is in view and no modal/input is active
+    window.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (!document.querySelector(".modal-backdrop:not([hidden])") && stageEl) {
+        const rect = stageEl.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          showTab(
+            e.key === "ArrowRight"
+              ? (activeIdx + 1) % tabOrder.length
+              : (activeIdx - 1 + tabOrder.length) % tabOrder.length,
+            0
+          );
+          scheduleAuto(11000);
+        }
+      }
+    });
+
+    scheduleAuto(6000);
   }
 
-  if (tabOrder.length > 1) scheduleAuto(4800);
-
-  if (altBtn) {
-    altBtn.addEventListener("click", () => {
-      const key = tabOrder[activeIdx];
-      const data = SCREENS[key];
-      if (!data || !data.imgAlt) return;
-      showingAlt = !showingAlt;
-      imgEl.src = showingAlt ? data.imgAlt : data.img;
-      altBtn.textContent = showingAlt
-        ? (data.altLabelClose || "Show Primary View ←")
-        : (data.altLabelOpen || "Show Alternate View →");
-      scheduleAuto(9000);
-    });
-  }
-
-  // 4. Modals (Download & Privacy-Safe Email Contact)
+  // 8. Modals (Download & Privacy-Safe Email Contact)
   const dlModal = document.getElementById("downloadModal");
   const ctModal = document.getElementById("contactModal");
   const reqPlan = document.getElementById("reqPlan");
   const reqShop = document.getElementById("reqShop");
   const reqCode = document.getElementById("reqCode");
   const reqNotes = document.getElementById("reqNotes");
-  const reqAmc = document.getElementById("reqAmc");
+  const reqMultiFy = document.getElementById("reqMultiFy");
   const mailtoSubmit = document.getElementById("mailtoSubmit");
   const copyBtn = document.getElementById("copyRequestBtn");
 
@@ -218,7 +441,7 @@
         const p = preset.toLowerCase();
         const key = p.includes("standard") ? "standard"
           : p.includes("custom") ? "custom"
-          : p.includes("amc") ? "amc"
+          : p.includes("renewal") || p.includes("fy") || p.includes("amc") ? "renewal"
           : p.includes("demo") || p.includes("support") || p.includes("extension") ? "demo"
           : "pro";
         for (const opt of reqPlan.options) {
@@ -227,7 +450,7 @@
             break;
           }
         }
-        if (reqAmc) reqAmc.checked = false;
+        if (reqMultiFy) reqMultiFy.checked = false;
       }
       syncRequestMailto();
       openModal(ctModal);
@@ -254,16 +477,16 @@
     const shop = (reqShop?.value || "").trim() || "[My Shop Name]";
     const code = (reqCode?.value || "").trim() || "[Not installed yet / Demo]";
     const notes = (reqNotes?.value || "").trim();
-    const includeAmc = reqAmc && reqAmc.checked;
+    const stackFy = reqMultiFy && reqMultiFy.checked;
     const lines = [
       "Hi Kaif,",
       "",
       `I would like to inquire about: ${plan}`,
       `Shop Name: ${shop}`,
-      `Device Code: ${code}`,
+      `Device Code: ${code}`
     ];
-    if (includeAmc && !plan.toLowerCase().includes("amc")) {
-      lines.push("Optional AMC (₹1,200/yr): Yes, please include Priority Support & Maintenance");
+    if (stackFy && !plan.toLowerCase().includes("demo")) {
+      lines.push("Advance FY Renewal Stacking: Yes, please quote for +1 extra Financial Year renewal in advance (₹1,200/FY)");
     }
     if (notes) lines.push("", `Additional Notes: ${notes}`);
     lines.push("", "Please share the next steps. Thank you!");
@@ -277,8 +500,11 @@
     mailtoSubmit.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
   }
 
-  [reqPlan, reqShop, reqCode, reqNotes, reqAmc].forEach((el) => {
-    if (el) { el.addEventListener("input", syncRequestMailto); el.addEventListener("change", syncRequestMailto); }
+  [reqPlan, reqShop, reqCode, reqNotes, reqMultiFy].forEach((el) => {
+    if (el) {
+      el.addEventListener("input", syncRequestMailto);
+      el.addEventListener("change", syncRequestMailto);
+    }
   });
   syncRequestMailto();
 
@@ -296,6 +522,7 @@
     });
   }
 
+  // 9. Automatic GitHub Releases Version & Changelog Sync (Zero Floor Block!)
   function appendFormattedText(parent, text) {
     const tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g;
     let last = 0;
@@ -352,7 +579,9 @@
       const latest = published[0];
       const latestVer = latest.tag_name.startsWith("v") ? latest.tag_name : `v${latest.tag_name}`;
 
-      document.querySelectorAll("[data-version-badge]").forEach((el) => { el.textContent = latestVer; });
+      document.querySelectorAll("[data-version-badge]").forEach((el) => {
+        el.textContent = latestVer;
+      });
       document.querySelectorAll("[data-version-text]").forEach((el) => {
         el.textContent = `Version ${latestVer.replace(/^v/, "")}`;
       });
@@ -376,7 +605,7 @@
           const bullets = parseReleaseBullets(rel.body);
 
           const article = document.createElement("article");
-          article.className = "log-item";
+          article.className = "log-item reveal is-visible";
 
           const meta = document.createElement("div");
           meta.className = "log-meta mono";

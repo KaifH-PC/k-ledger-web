@@ -14,74 +14,74 @@
     body {
       margin: 0;
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
+      background: #f6f5f1;
+      color: #14181f;
       line-height: 1.5;
       min-height: 100vh;
     }
     header {
-      background: #071525;
+      background: #0d1117;
       color: #ffffff;
       padding: 18px 20px;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px solid #1f2630;
     }
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
     .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-    .brand span { color: #38bdf8; }
-    .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .brand span { color: #93b4f5; }
+    .sub { font-size: 12px; color: #9aa3b2; margin-top: 2px; }
     main { padding: 28px 16px 48px; }
     .card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
+      border: 1px solid #dfe2e7;
+      border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 8px rgba(13, 17, 23, 0.04);
       margin-bottom: 20px;
     }
     h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
     h2 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
-    p { margin: 0 0 14px; font-size: 14px; color: #475569; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    p { margin: 0 0 14px; font-size: 14px; color: #4c5360; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #2b313c; margin-bottom: 6px; }
     input {
       width: 100%;
       padding: 11px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border: 1px solid #cbd1db;
+      border-radius: 8px;
       font-size: 14px;
       font-family: Consolas, 'Courier New', monospace;
       text-transform: uppercase;
       margin-bottom: 12px;
     }
-    input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
+    input:focus { outline: none; border-color: #1b499e; box-shadow: 0 0 0 3px rgba(27, 73, 158, 0.14); }
     .btn {
       display: inline-block;
       padding: 11px 18px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 14px;
       font-weight: 700;
       border: 0;
       cursor: pointer;
       text-decoration: none;
     }
-    .btn-primary { background: #2563eb; color: #ffffff; width: 100%; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-dark { background: #071525; color: #e4bc5a; }
+    .btn-primary { background: #1b499e; color: #ffffff; width: 100%; }
+    .btn-primary:hover { background: #153a7e; }
+    .btn-dark { background: #14181f; color: #ffffff; }
     .status-box {
       margin-top: 16px;
       padding: 16px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-size: 13px;
       display: none;
     }
-    .status-valid { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
-    .status-used { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
-    .status-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .status-valid { background: #eef7f1; border: 1px solid #b8dfc6; color: #14532d; }
+    .status-used { background: #fdf2f2; border: 1px solid #f5c2c2; color: #8c1d1d; }
+    .status-warn { background: #fef9ec; border: 1px solid #f3dc9b; color: #7c5206; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; text-align: center; }
-    .stat .num { font-size: 20px; font-weight: 800; color: #0f172a; }
-    .stat .lbl { font-size: 11px; color: #64748b; }
-    footer { text-align: center; font-size: 12px; color: #64748b; padding: 16px; }
-    footer a { color: #2563eb; text-decoration: none; }
+    .stat { background: #f6f5f1; border: 1px solid #dfe2e7; border-radius: 10px; padding: 12px; text-align: center; }
+    .stat .num { font-size: 20px; font-weight: 800; color: #14181f; }
+    .stat .lbl { font-size: 11px; color: #6e7684; }
+    footer { text-align: center; font-size: 12px; color: #6e7684; padding: 16px; }
+    footer a { color: #1b499e; text-decoration: none; }
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -102,12 +102,12 @@
   <main class="wrap">
     <div class="card">
       <h1>Verify &amp; Redeem Your Prepaid Voucher</h1>
-      <p>Enter the Voucher Code printed on your K-Ledger card to check whether it is valid or already redeemed.</p>
+      <p>Enter the Voucher Code printed on your K-Ledger card to check whether it is valid or already redeemed. Each unused voucher unlocks a hardware-locked license with your <strong>1st Indian Financial Year included</strong>.</p>
 
       <label for="vCodeInput">Voucher Code</label>
       <input id="vCodeInput" type="text" placeholder="KLV-PRO-XXXX-XXXX-XXXX" autocomplete="off" />
 
-      <label for="dCodeInput">Your Shop PC Device Code (Optional — from K-Ledger &rarr; Settings &rarr; License &amp; About)</label>
+      <label for="dCodeInput">Your Shop PC Device Code (Optional &mdash; from K-Ledger &rarr; Settings &rarr; License &amp; About)</label>
       <input id="dCodeInput" type="text" placeholder="KL-1A2B-3C4D" autocomplete="off" />
 
       <button id="checkBtn" type="button" class="btn btn-primary">Verify Voucher Status</button>
@@ -132,7 +132,7 @@
   </main>
 
   <footer>
-    K-Ledger Software &middot; Support: <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a> &middot; <a href="./legal.html">Terms &amp; Refund Policy</a>
+    K-Ledger Software &middot; Support: <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a> &middot; <a href="./legal.html">Terms &amp; FY Renewal Policy</a>
   </footer>
 
   <script>
@@ -222,14 +222,16 @@
           return;
         }
 
-        var planName = entry.tier === 'PRO' ? 'K-Ledger Pro (Lifetime)' : 'K-Ledger Basic / Standard (Lifetime)';
+        var planName = entry.tier === 'PRO'
+          ? 'K-Ledger Pro (Hardware License · 1st FY Included)'
+          : 'K-Ledger Basic / Standard (Hardware License · 1st FY Included)';
         if (entry.status === 'REDEEMED') {
           box.className = 'status-box status-used';
           box.innerHTML = '<strong>ALREADY USED — Cannot Be Reused.</strong><br/>' +
             'Plan: <strong>' + planName + '</strong><br/>' +
             (entry.redeemedAt ? 'Redeemed Date: ' + entry.redeemedAt + '<br/>' : '') +
             (entry.deviceHint ? 'Locked to PC: <code>' + entry.deviceHint + '</code><br/>' : '') +
-            'This voucher has already generated its permanent license key and cannot issue any more keys.';
+            'This voucher has already generated its hardware-locked license key and cannot issue any more keys.';
           return;
         }
 
@@ -253,7 +255,7 @@
         box.className = 'status-box status-valid';
         box.innerHTML = '<strong>VALID &amp; UNUSED VOUCHER!</strong><br/>' +
           'Plan: <strong>' + planName + '</strong><br/>' +
-          'This voucher is genuine and ready for 1-time activation.<br/><br/>' +
+          'This voucher is genuine and ready for 1-time activation (includes your 1st Indian Financial Year).<br/><br/>' +
           '<a class="btn btn-dark" href="mailto:kaif5.kh@gmail.com?subject=' + subject + '&body=' + body + '">Email Voucher &amp; Device Code to Activate</a>';
       });
     })();

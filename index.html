@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-Ledger — Offline Windows Billing, Inventory &amp; Repair Desk</title>
-  <meta name="description" content="100% offline Windows GST billing, multi-godown inventory, Serial/IMEI, bank ledger &amp; repair desk for Indian shops. One-time license, 30-day free trial." />
+  <title>K-Ledger — Offline Windows GST Billing, Inventory &amp; Universal Repair Desk</title>
+  <meta name="description" content="100% offline Windows GST billing (GSTR-1, GSTR-2B, GSTR-3B), multi-godown inventory, Serial/IMEI, bank ledger, quotations &amp; multi-trade repair tracking for Indian shops. One-time hardware license + annual Indian FY renewal." />
   <meta name="application-name" content="K-Ledger" />
   <link rel="canonical" href="https://kaifh-pc.github.io/k-ledger-web/" />
 
   <!-- Open Graph & Social -->
   <meta property="og:site_name" content="K-Ledger" />
-  <meta property="og:title" content="K-Ledger — Offline Windows Billing, Inventory &amp; Repair Desk" />
-  <meta property="og:description" content="100% offline Windows GST billing, multi-godown inventory, Serial/IMEI, bank ledger &amp; repair desk for Indian shops. Pay once, own it for life." />
+  <meta property="og:title" content="K-Ledger — Offline Windows GST Billing, Inventory &amp; Universal Repair Desk" />
+  <meta property="og:description" content="100% offline Windows GST billing (GSTR-1/2B/3B), multi-godown inventory, Serial/IMEI, bank ledger &amp; multi-trade repair desk for Indian retail and service shops." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kaifh-pc.github.io/k-ledger-web/" />
   <meta property="og:image" content="https://kaifh-pc.github.io/k-ledger-web/01_dashboard.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="K-Ledger — Offline Windows Billing, Inventory &amp; Repair Desk" />
-  <meta name="twitter:description" content="100% offline Windows GST billing, multi-godown inventory, Serial/IMEI, bank ledger &amp; repair desk for Indian shops." />
+  <meta name="twitter:title" content="K-Ledger — Offline Windows GST Billing, Inventory &amp; Universal Repair Desk" />
+  <meta name="twitter:description" content="100% offline Windows GST billing (GSTR-1/2B/3B), multi-godown inventory, Serial/IMEI, bank ledger &amp; repair desk for Indian shops." />
   <meta name="twitter:image" content="https://kaifh-pc.github.io/k-ledger-web/01_dashboard.png" />
 
-  <!-- Favicons (Google Search & Cross-Browser Compliant) -->
+  <!-- Favicons -->
   <link rel="icon" href="https://kaifh-pc.github.io/k-ledger-web/favicon.ico" sizes="any" />
   <link rel="shortcut icon" href="https://kaifh-pc.github.io/k-ledger-web/favicon.ico" />
   <link rel="icon" type="image/png" sizes="48x48" href="https://kaifh-pc.github.io/k-ledger-web/favicon-48x48.png" />
@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="https://kaifh-pc.github.io/k-ledger-web/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://kaifh-pc.github.io/k-ledger-web/apple-touch-icon.png" />
 
-  <!-- Structured Data (Site Name + Desktop Software Rich Metadata) -->
+  <!-- Structured Data (Evergreen — Zero Hardcoded Version) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,14 +46,16 @@
         "applicationCategory": "BusinessApplication",
         "url": "https://kaifh-pc.github.io/k-ledger-web/",
         "image": "https://kaifh-pc.github.io/k-ledger-web/icon-192.png",
-        "description": "100% offline Windows desktop GST billing, multi-godown inventory, Serial/IMEI tracking, multi-bank ledger, supplier khata, and customer repair desk for Indian retail shops.",
+        "description": "100% offline Windows desktop GST billing (GSTR-1, GSTR-2B, GSTR-3B), quotations and proforma invoices, multi-godown inventory, Serial/IMEI tracking, multi-bank ledger, supplier khata, and multi-trade customer repair desk for Indian retail and service shops.",
         "author": {
           "@type": "Person",
           "name": "Kaif Hussain"
         },
         "offers": {
-          "@type": "Offer",
-          "price": "4999",
+          "@type": "AggregateOffer",
+          "lowPrice": "7999",
+          "highPrice": "11999",
+          "offerCount": "2",
           "priceCurrency": "INR"
         }
       }
@@ -64,6 +66,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js-ready');</script>
 </head>
 <body>
 
@@ -73,16 +76,18 @@
       <a href="#top" class="brand">
         <img src="icon.png" alt="K-Ledger" class="brand-icon" width="32" height="32" />
         <span class="brand-name">K-Ledger</span>
-        <span class="version-pill mono" data-version-badge>v1.4.4</span>
+        <span class="version-pill mono" data-version-badge>Latest</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#tour">Product Tour</a>
+        <a href="#tour">Tour</a>
         <a href="#features">Screens</a>
+        <a href="#repairs">Repairs</a>
+        <a href="#gst-export">GST Suite</a>
         <a href="#pricing">Pricing</a>
-        <a href="#custom">Custom Shop</a>
+        <a href="#faq">FAQs</a>
         <a href="#changelog">Changelog</a>
-        <a href="vouchers.html">Verify Voucher</a>
+        <a href="vouchers.html">Voucher</a>
       </nav>
 
       <div class="header-actions">
@@ -98,15 +103,18 @@
     <div class="mobile-menu" id="mobileMenu" hidden>
       <a href="#tour">Product Tour</a>
       <a href="#features">Screens</a>
+      <a href="#repairs">Universal Repair Desk</a>
+      <a href="#gst-export">GST Suite (GSTR-1/2B/3B)</a>
       <a href="#pricing">Pricing</a>
       <a href="#custom">Custom Shop Edition</a>
+      <a href="#faq">FAQs</a>
       <a href="#changelog">Changelog</a>
       <a href="vouchers.html">Verify / Redeem Voucher</a>
       <button type="button" class="btn btn-primary btn-full" data-open-download>Download for Windows</button>
     </div>
   </header>
 
-  <!-- HERO: Full-Bleed Looping Video + Confident Editorial Typography -->
+  <!-- HERO: Full-Viewport Dark Stage -->
   <section class="hero" id="top">
     <div class="hero-media" aria-hidden="true">
       <video
@@ -115,8 +123,8 @@
         loop
         muted
         playsinline
-        preload="auto"
-        poster="01_dashboard.png"
+        preload="metadata"
+        poster="01_dashboard.webp"
       >
         <source src="hero-bg.mp4" type="video/mp4" />
       </video>
@@ -124,16 +132,16 @@
     </div>
 
     <div class="container hero-content">
-      <p class="eyebrow mono">WINDOWS DESKTOP &middot; 100% OFFLINE &middot; NO SUBSCRIPTION</p>
-      <h1 class="hero-title">
+      <p class="eyebrow mono hero-anim ha-1">WINDOWS DESKTOP &middot; 100% OFFLINE &middot; ONE-TIME LICENSE + ANNUAL FY RENEWAL</p>
+      <h1 class="hero-title hero-anim ha-2">
         Billing, stock &amp; repairs.<br />
         Built for real counters.
       </h1>
-      <p class="hero-sub">
-        Manage Shop Floor &amp; Godown inventory, Serial/IMEI &amp; batch expiry, Indian A4 GST &amp; 80mm thermal bills, 1-click GSTR-1 exports, multi-bank ledger, customer repair jobs, and owner-only supplier khata — all stored locally on your shop PC.
+      <p class="hero-sub hero-anim ha-3">
+        Run Shop Floor &amp; Godown inventory, Serial/IMEI &amp; batch expiry, A4 GST &amp; 58mm/80mm thermal bills, quotes &amp; proformas, full <strong>GSTR-1 / 2B / 3B</strong> exports, multi-trade repair tracking, credit alerts, and owner-only bank &amp; supplier books — stored locally on your shop PC.
       </p>
 
-      <div class="hero-cta">
+      <div class="hero-cta hero-anim ha-4">
         <button type="button" class="btn btn-white btn-lg" data-open-download>
           Download for Windows
           <span class="btn-sub mono">30-Day Free Trial</span>
@@ -143,30 +151,30 @@
         </button>
       </div>
 
-      <div class="hero-meta mono">
-        <span data-version-text>Version 1.4.4</span>
+      <div class="hero-meta mono hero-anim ha-5">
+        <span data-version-text>Latest release</span>
         <span class="dot">&middot;</span>
         <span>Windows 10 / 11 (64-bit)</span>
         <span class="dot">&middot;</span>
         <span>Works with zero internet</span>
         <span class="dot">&middot;</span>
-        <a href="#changelog">Release notes</a>
+        <a href="#changelog">What's new</a>
       </div>
     </div>
   </section>
 
-  <!-- PRODUCT REEL: Crisp 20-Second Commercial UI Showcase -->
+  <!-- 01 / DARK CINEMA PRODUCT REEL -->
   <section class="section section-light" id="tour">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="section-kicker mono">01 / INSIDE K-LEDGER</p>
         <h2 class="section-title">Everything your counter needs, in one fast desktop app.</h2>
         <p class="section-desc">
-          Zero cloud lag, zero browser tabs, zero monthly fees. Watch K-Ledger in action — from live daily profit and supplier analytics to scrolling A4 GST invoices, sticker printing, and offline phone QR sync.
+          Zero cloud lag, zero browser tabs, 100% offline on your shop PC. Watch K-Ledger in action &mdash; from live daily profit, credit alerts, and multi-trade repair boards to bank &amp; supplier ledgers, analytics, A4 &amp; thermal slips, mall-style stickers, and offline phone QR sync.
         </p>
       </div>
 
-      <div class="reel-frame">
+      <div class="reel-frame reveal delay-100">
         <video
           class="reel-video"
           autoplay
@@ -175,7 +183,7 @@
           playsinline
           controls
           preload="metadata"
-          poster="01_dashboard.png"
+          poster="ui-showcase-poster.webp"
         >
           <source src="ui-showcase.mp4" type="video/mp4" />
         </video>
@@ -183,59 +191,190 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE SCREEN EXPLORER: Real App Screens with Clean Demo Data -->
+  <!-- 02 / INTERACTIVE SCREEN EXPLORER (Locked Stage + Multi-View Toggles + Prev/Next) -->
   <section class="section section-warm" id="features">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="section-kicker mono">02 / EVERY SCREEN</p>
         <h2 class="section-title">Inspect the actual software.</h2>
         <p class="section-desc">
-          Click through real K-Ledger <span data-version-badge>v1.4.4</span> screens across Light and Dark modes. Every button, shortcut, and print layout was designed on an actual Indian retail counter.
+          Click through real K-Ledger screens across Light and Dark modes using sample shop data. Every shortcut, print template, and role guard was built for busy Indian retail and service counters.
         </p>
       </div>
 
-      <div class="tab-bar" role="tablist" aria-label="K-Ledger Screens">
-        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="dashboard">Dashboard</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="banking">Bank Ledger</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="gst">GST Returns</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="suppliers">Suppliers &amp; Khata</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="stock">Stock &amp; Serials</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="repairs">Repair Desk</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="a4">A4 GST Invoice</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="thermal">80mm Thermal</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="stickers">Stickers &amp; Racks</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="lan">Phone QR Sync</button>
+      <div class="explorer-controls reveal delay-100">
+        <div class="tab-bar" role="tablist" aria-label="K-Ledger Screens">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="dashboard">Dashboard</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="repairs">Repair Desk</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="gst">GST Returns</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="billing">Invoices &amp; Quotes</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="thermal">Thermal Slips</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="analytics">Analytics &amp; Bills</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="suppliers">Suppliers</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="banking">Bank Ledger</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="stock">Stock &amp; Serials</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="stickers">Stickers &amp; QR</button>
+        </div>
+
+        <div class="screen-nav" aria-label="Previous or next screen">
+          <button type="button" class="screen-nav-btn" id="screenPrevBtn" aria-label="Previous screen">&larr;</button>
+          <button type="button" class="screen-nav-btn" id="screenNextBtn" aria-label="Next screen">&rarr;</button>
+        </div>
       </div>
 
-      <div class="screen-stage">
-        <div class="screen-visual">
+      <div class="screen-stage reveal delay-200">
+        <div class="screen-visual" id="screenVisualWrap">
           <img
             id="activeScreenImg"
-            src="01_dashboard.png"
+            src="01_dashboard.webp"
             alt="K-Ledger Dashboard"
             loading="lazy"
+            decoding="async"
           />
         </div>
         <div class="screen-caption">
-          <span class="caption-tag mono" id="activeScreenTag">LIVE DASHBOARD, ALERTS &amp; GLOBAL SEARCH</span>
-          <h3 id="activeScreenTitle">Know today's sales, real profit, and expiry alerts in one glance.</h3>
+          <div class="caption-top">
+            <span class="caption-tag mono" id="activeScreenTag">LIVE DASHBOARD, CREDIT ALERTS &amp; GLOBAL SEARCH (Alt+1)</span>
+            <span class="view-counter mono" id="activeViewCounter">1 / 2</span>
+          </div>
+          <h3 id="activeScreenTitle">Track today's sales, real profit, overdue credits, and expiry alerts at a glance.</h3>
           <p id="activeScreenDesc">
-            Instant Cash/UPI/Card breakdown, live estimated profit margin, low-stock reorder watchlist, hard batch expiry alerts, rack assignment (Alt+L), and global search across items, racks, serials, and bills.
+            Instant Cash/UPI/Card breakdown, live estimated profit margin, Owner &amp; Manager Credit Pending Alerts (30d / 6m / Custom) with manual WhatsApp/SMS/Email follow-ups, batch expiry alerts, and global omnibox search (/).
           </p>
-          <div class="caption-actions" id="screenToggleWrap" hidden>
-            <button type="button" class="btn btn-outline btn-sm" id="toggleAltView">
-              Show Scrolled Totals &amp; Signatory &darr;
-            </button>
+          <div class="caption-actions" id="screenViewChips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / UNIVERSAL REPAIR DESK SPOTLIGHT (Crisp Light Blueprint Video) -->
+  <section class="section section-light" id="repairs">
+    <div class="container">
+      <div class="spotlight-head reveal">
+        <div class="section-head spotlight-head-copy">
+          <p class="section-kicker mono">03 / UNIVERSAL REPAIR DESK (Alt+3)</p>
+          <h2 class="section-title">One repair workflow from drop-off to paid pickup.</h2>
+          <p class="section-desc">
+            Most offline GST billing tools stop at the invoice. K-Ledger includes a full multi-trade repair tracker — log intake details, move jobs across stages, pull parts from shop stock with serial warranties, notify customers on WhatsApp/SMS/Email, and settle cleanly on delivery.
+          </p>
+        </div>
+        <div class="spotlight-head-meta">
+          <span class="badge-pill badge-pill-emerald mono">Included in Standard &amp; Pro</span>
+          <button type="button" class="btn btn-outline btn-sm" data-open-download>
+            Try Free for 30 Days
+          </button>
+        </div>
+      </div>
+
+      <div class="repair-stage reveal delay-100">
+        <video
+          class="repair-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          controls
+          preload="metadata"
+          poster="repair-workflow-poster.webp"
+        >
+          <source src="repair-workflow.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-item reveal">
+          <span class="pillar-num pillar-num-emerald mono">01</span>
+          <div>
+            <h3>List &amp; Kanban Board Tracking</h3>
+            <p>Switch cleanly between dense <strong>List</strong> and drag-and-drop <strong>Board</strong> columns (<em>Received &rarr; Diagnosing &rarr; Waiting &rarr; In Repair &rarr; Ready &rarr; Delivered</em>). Unbilled estimates stay separated from pending receivables, with 15/30-day unclaimed alerts.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item reveal delay-100">
+          <span class="pillar-num pillar-num-emerald mono">02</span>
+          <div>
+            <h3>Parts, Labor &amp; Condition Photos</h3>
+            <p>Pull replacement parts straight from Shop Stock (atomic deduction + auto-restore on removal) alongside custom labor lines and per-line warranties. Attach up to 6 local condition photos excluded from <code>.klbak</code> backups and auto-deleted on delivery.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item reveal delay-200">
+          <span class="pillar-num pillar-num-emerald mono">03</span>
+          <div>
+            <h3>5 Trade Presets &amp; 1-Click Alerts</h3>
+            <p>Configure presets for <strong>Computer &amp; Printer</strong>, <strong>Mobile &amp; Tablet</strong>, <strong>Home Appliances</strong>, <strong>Auto / Two-Wheeler</strong>, <strong>Watch &amp; General</strong>, or Custom. Send editable WhatsApp/SMS/Email pickup alerts with logged reminder history.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- REAL COUNTER WORKFLOW: Thermal Counter B-Roll + 3 Concrete Truths -->
-  <section class="section section-light">
+  <!-- 04 / CA-READY 3-RETURN GST SUITE (Warm Studio Monitor Bezel Video) -->
+  <section class="section section-warm" id="gst-export">
+    <div class="container">
+      <div class="spotlight-head reveal">
+        <div class="section-head spotlight-head-copy">
+          <p class="section-kicker mono">04 / CA-READY 3-RETURN GST SUITE (Ctrl+7)</p>
+          <h2 class="section-title">GSTR-1, GSTR-2B, and GSTR-3B — ready for your CA in one click.</h2>
+          <p class="section-desc">
+            Export Government GST Offline Tool <strong>GSTR-1 V2.2 (.xlsx)</strong> workbooks, <strong>GSTR-2B</strong> Purchase Registers, and consolidated <strong>GSTR-3B</strong> tax liability summaries right on your shop PC — zero cloud uploads, zero manual re-typing.
+          </p>
+        </div>
+        <div class="spotlight-head-meta">
+          <span class="badge-pill badge-pill-green mono">Owner-only &middot; 100% Offline</span>
+          <button type="button" class="btn btn-outline btn-sm" data-open-download>
+            Try Free for 30 Days
+          </button>
+        </div>
+      </div>
+
+      <div class="gst-stage reveal delay-100">
+        <video
+          class="gst-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          controls
+          preload="metadata"
+          poster="gst-export-poster.webp"
+        >
+          <source src="gst-export.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-item reveal">
+          <span class="pillar-num pillar-num-green mono">01</span>
+          <div>
+            <h3>GSTR-1 V2.2 (.xlsx)</h3>
+            <p>Exports all 9 worksheets (<code>b2b</code>, <code>b2cl</code>, <code>b2cs</code>, <code>cdnr</code>, <code>cdnur</code>, <code>exemp</code>, <code>hsn</code>, <code>docs</code>) from regular tax invoices. Draft quotations and proformas stay excluded until converted to a real Sales bill.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item reveal delay-100">
+          <span class="pillar-num pillar-num-green mono">02</span>
+          <div>
+            <h3>GSTR-2B Purchase Register</h3>
+            <p>Generates a supplier-wise Excel register with GSTINs, invoice dates, taxable values, and CGST/SGST/IGST splits for straightforward Input Tax Credit (ITC) reconciliation before filing.</p>
+          </div>
+        </div>
+
+        <div class="pillar-item reveal delay-200">
+          <span class="pillar-num pillar-num-green mono">03</span>
+          <div>
+            <h3>GSTR-3B Liability Summary</h3>
+            <p>Combines outward tax (Tables <code>3.1</code> &amp; <code>3.2</code>), eligible ITC (Table <code>4</code>), and net tax payable (Table <code>6.1</code>) with pre-export HSN/GSTIN checks for a clean CA handoff.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / REAL COUNTER WORKFLOW: Grounded Dark Band + Physical Printer B-Roll -->
+  <section class="section section-dark">
     <div class="container split-grid">
-      <div class="split-media">
+      <div class="split-media reveal">
         <video
           class="broll-video"
           autoplay
@@ -243,38 +382,38 @@
           muted
           playsinline
           preload="metadata"
-          poster="05_thermal_bill.png"
+          poster="05_thermal_bill.webp"
         >
           <source src="counter-broll.mp4" type="video/mp4" />
         </video>
       </div>
 
-      <div class="split-copy">
-        <p class="section-kicker mono">03 / BUILT FOR INDIAN RETAIL</p>
-        <h2 class="section-title">Designed for busy counters, not slow cloud portals.</h2>
+      <div class="split-copy reveal delay-100">
+        <p class="section-kicker mono">05 / BUILT FOR INDIAN RETAIL &amp; SERVICE</p>
+        <h2 class="section-title">Fast on the counter. Strict on accuracy.</h2>
 
         <div class="truth-list">
           <div class="truth-item">
             <span class="truth-num mono">01</span>
             <div>
-              <h3>100% Offline + Encrypted 1-Click Backups</h3>
-              <p>Powered by local SQLite with atomic crash-safe writes, Daily/Weekly/Monthly auto-backups, and an End-of-Day <strong>1-Click Encrypted <code>.klbak</code> Backup &amp; Exit</strong> prompt so your shop data stays safe even without internet.</p>
+              <h3>Atomic Edit Bill, Line Warranties &amp; Dual Printers</h3>
+              <p>Fix a bill without breaking sequence using <strong>Edit Bill</strong> (keeps Invoice No., swaps serials &amp; stock atomically, enforces Staff price floors). Create quotations or proforma invoices anytime (<code>F10</code>) and print per-item warranty notes on A4 or 58mm/80mm thermal printers with independent routing.</p>
             </div>
           </div>
 
           <div class="truth-item">
             <span class="truth-num mono">02</span>
             <div>
-              <h3>Tally-Style Speed + CA-Ready GST &amp; Bank Books</h3>
-              <p>Enter purchases in <strong>Bill-Wise or Item-Wise mode</strong> (<code>Ctrl+H</code>), move stock silently (<code>Alt+M</code>), print 80mm/58mm slips or A4 GST Tax Invoices, track multiple banks &amp; cheques, and export official <strong>GSTR-1 V2.2 &amp; GSTR-2B Excel</strong> workbooks in one click.</p>
+              <h3>Role Privacy &amp; Hidden Min-Rate Guardrails</h3>
+              <p>Staff see asking <strong>Sell Rates</strong> and daily billing/repair screens while hidden <code>Min Rate</code> floors stop under-selling without exposing buy costs. Stock Valuation, Analytics, Suppliers, Bank Ledger, Credit Alerts, and GST Returns stay locked to Owner/Manager permissions.</p>
             </div>
           </div>
 
           <div class="truth-item">
             <span class="truth-num mono">03</span>
             <div>
-              <h3>Counter Privacy &amp; Hidden Min-Rate Guardrails</h3>
-              <p>Staff see asking <strong>Sell Rates</strong> to quote customers while hidden <strong>Min Rate</strong> floors block under-selling without revealing costs — and Stock Valuation, Analytics, Bank Ledger, GST Returns, and Purchase Bills stay strictly Owner-only.</p>
+              <h3>100% Offline SQLite + Encrypted <code>.klbak</code> Backups</h3>
+              <p>Your shop database stays strictly on your Windows PC. Includes Daily/Weekly/Monthly auto-backups, End-of-Day encrypted <code>.klbak</code> Backup &amp; Exit to USB or secondary drives, and crash-safe atomic writes with zero internet dependency.</p>
             </div>
           </div>
         </div>
@@ -282,19 +421,19 @@
     </div>
   </section>
 
-  <!-- PRICING -->
+  <!-- 06 / PRICING: ₹7,999 Standard / ₹11,999 Pro + ₹1,200/FY Annual Renewal -->
   <section class="section section-warm" id="pricing">
     <div class="container">
-      <div class="section-head">
-        <p class="section-kicker mono">04 / PRICING</p>
-        <h2 class="section-title">No subscription. Pay once, own it for life.</h2>
+      <div class="section-head reveal">
+        <p class="section-kicker mono">06 / PRICING &amp; INDIAN FY MODEL</p>
+        <h2 class="section-title">One-time hardware license. Small annual FY renewal.</h2>
         <p class="section-desc">
-          Every download starts with a <strong>30-Day Full-Pro Free Trial</strong> — no credit card, no sign-up. If you don't activate on Day 31, your data stays 100% safe and readable in Read-Only mode.
+          Start with a <strong>30-Day Full-Pro Free Trial</strong> — no credit card, no sign-up. Purchase your PC license once (your <strong>1st Indian Financial Year is included</strong>), then pay a small annual renewal each April (<code>1 Apr &ndash; 31 Mar</code>) for new-year billing, updates, and priority support.
         </p>
       </div>
 
       <div class="pricing-grid">
-        <article class="price-card">
+        <article class="price-card reveal">
           <div class="price-top">
             <div>
               <p class="plan-label mono">STANDARD</p>
@@ -303,28 +442,29 @@
           </div>
 
           <div class="price-figure">
-            <span class="price-amount mono">₹4,999</span>
-            <span class="price-term">one-time &middot; 1 PC lifetime</span>
+            <span class="price-amount mono">&#8377;7,999</span>
+            <span class="price-term">one-time &middot; 1 PC hardware license</span>
           </div>
+          <p class="fy-badge mono">1st Financial Year included &middot; Then &#8377;1,200 / FY renewal</p>
 
-          <p class="plan-desc">Everything a single-counter retail or repair shop needs to run offline every day.</p>
+          <p class="plan-desc">Everything a single-counter retail or service shop needs to bill, manage stock, run repairs, and file GST offline.</p>
 
           <ul class="plan-list">
-            <li>Full GST &amp; Non-GST billing (A4 + 80mm / 58mm Thermal), USB scanners &amp; <strong>1-Click GSTR-1 V2.2 / GSTR-2B Excel</strong> exports</li>
-            <li>Tally-style Bill-Wise &amp; Item-Wise purchases (<code>Ctrl+H</code>), silent Move Stock (<code>Alt+M</code>) &amp; <strong>2-Panel Rack Manager (<code>Alt+L</code>)</strong></li>
-            <li>Shop Floor + 1 Main Godown with Serial / IMEI tracking, optional Batch Expiry hard-blocking &amp; MRP toggle</li>
-            <li>Customer Repair Desk: pull parts from shop stock with auto-restore, Repair Sales tracking &amp; Returning Customer history</li>
-            <li>Owner-only <strong>Multi-Bank Ledger &amp; Cheque Register</strong>, Suppliers Khata, hidden <code>Min Rate</code> guardrails &amp; Staff cost privacy</li>
-            <li>Offline <strong>Mall-Style Retail Tags, Code Only &amp; Scannable Rack Stickers</strong> (1D/2D), CSV import &amp; Encrypted <code>.klbak</code> Backups</li>
-            <li>1 Owner + 1 Counter Staff account</li>
+            <li>Full GST &amp; Non-GST billing (dual-routed A4 + 58mm/80mm Thermal), <strong>Atomic Edit Bill</strong>, per-item warranty notes, plus estimates (quotations &amp; proforma invoices via <code>F10</code>)</li>
+            <li><strong>Complete 3-Return GST Suite (<code>Ctrl+7</code>):</strong> Official GSTR-1 V2.2, GSTR-2B Purchase Register &amp; GSTR-3B (.xlsx)</li>
+            <li>Shop Floor + 1 Main Godown with Serial/IMEI tracking, Batch Expiry hard-blocks, Bill-Wise/Item-Wise purchases (<code>Ctrl+H</code>) &amp; 2-Panel Rack Manager (<code>Alt+L</code>)</li>
+            <li><strong>Universal Multi-Trade Repair Desk (<code>Alt+3</code>):</strong> List &amp; Board views, unified Parts &amp; Labor, intake condition photos, Serial Service History &amp; 5 trade presets</li>
+            <li><strong>1-Click Manual WhatsApp / SMS / Email Reminders</strong> for Repairs &amp; Overdue Credits (Owner/Manager Dashboard Credit Pending Alerts)</li>
+            <li>Owner-only Multi-Bank Ledger &amp; Cheque Register, Suppliers Khata, hidden <code>Min Rate</code> guardrails, Mall-Style Stickers (<code>Alt+B</code>) &amp; Encrypted <code>.klbak</code> Backups</li>
+            <li>1 Owner + 1 Counter Staff login</li>
           </ul>
 
-          <button type="button" class="btn btn-outline btn-full" data-open-contact="K-Ledger Standard (Lifetime)">
-            Request Standard Key
+          <button type="button" class="btn btn-outline btn-full" data-open-contact="K-Ledger Standard (1st FY Included)">
+            Request Standard License
           </button>
         </article>
 
-        <article class="price-card price-card-featured">
+        <article class="price-card price-card-featured reveal delay-100">
           <div class="price-top">
             <div>
               <p class="plan-label mono">PRO &middot; MOST POPULAR</p>
@@ -333,51 +473,56 @@
           </div>
 
           <div class="price-figure">
-            <span class="price-amount mono">₹6,999</span>
-            <span class="price-term">one-time &middot; shop LAN lifetime</span>
+            <span class="price-amount mono">&#8377;11,999</span>
+            <span class="price-term">one-time &middot; shop LAN hardware license</span>
           </div>
+          <p class="fy-badge mono">1st Financial Year included &middot; Then &#8377;1,200 / FY renewal</p>
 
-          <p class="plan-desc">Built for growing shops with a godown PC, technicians, and an owner checking live stats on their phone.</p>
+          <p class="plan-desc">Built for growing shops with a godown PC, multiple technicians, and an owner checking live numbers over shop Wi-Fi.</p>
 
           <ul class="plan-list">
             <li><strong>Everything in Standard</strong>, plus:</li>
-            <li><strong>Connect Phone (QR), Camera / Webcam Scanning &amp; Multi-PC LAN</strong> over local shop Wi-Fi</li>
+            <li><strong>Connect Phone (QR), Camera / Webcam Scanning &amp; Multi-PC LAN</strong> over local shop Wi-Fi (zero internet)</li>
             <li><strong>Unlimited extra Godowns</strong> &amp; storage locations</li>
-            <li><strong>Interactive Bar &amp; Pie Analytics:</strong> Daily, Monthly &amp; Yearly Sales vs. Repairs charts with live revenue KPIs &amp; Overdue Credit alerts</li>
-            <li><strong>Repair Pro Tools:</strong> 15/30-day Unclaimed aging alerts &amp; 2-copy tear-off service tags</li>
-            <li><strong>Suppliers Pro Tools:</strong> Visual Bar/Pie comparison charts, multiple bank A/Cs &amp; UPI, 1-click reorder messages</li>
-            <li><strong>Manager role + Unlimited Staff &amp; Owner logins</strong></li>
+            <li><strong>Manager role + Unlimited Staff &amp; Owner logins</strong> with full technician &amp; delete-permission controls</li>
+            <li><strong>Interactive Bar &amp; Pie Analytics:</strong> Daily, Monthly &amp; Yearly Sales vs. Repairs charts with live revenue &amp; net profit KPIs</li>
+            <li><strong>Repair &amp; Supplier Pro Tools:</strong> 15/30-day unclaimed aging alerts, 2-copy service tags, multi-bank/UPI supplier records &amp; 1-click reorder drafts</li>
+            <li><span class="soon-pill">PRO &middot; COMING SOON</span> Scheduled automated WhatsApp/SMS reminders &amp; AI voice follow-up calls for repairs and credit dues</li>
           </ul>
 
-          <button type="button" class="btn btn-primary btn-full" data-open-contact="K-Ledger Pro (Lifetime)">
-            Request Pro Key
+          <button type="button" class="btn btn-primary btn-full" data-open-contact="K-Ledger Pro (1st FY Included)">
+            Request Pro License
           </button>
         </article>
       </div>
 
+      <div class="fy-policy-strip reveal delay-100">
+        <strong>Your data stays accessible:</strong> Every Indian Financial Year runs <strong>1 April &ndash; 31 March</strong>. You get a 15-day pre-renewal reminder (17&ndash;31 Mar) and a <strong>15-day grace period (1&ndash;15 Apr)</strong>. If renewal is delayed past 15 April, only new bill, quote, and repair creation pauses — past invoices, reprints, encrypted <code>.klbak</code> backups, and GSTR-1/2B/3B exports stay open in Read-Only mode. You pay only the small annual renewal instead of the full license price, and can stack multiple Financial Years in advance.
+      </div>
+
       <div class="pricing-extras">
-        <div class="extra-pill-card">
+        <div class="extra-pill-card reveal">
           <div>
-            <strong>Optional Annual Maintenance (AMC) &middot; <span class="mono">₹1,200 / yr</span></strong>
-            <p>Priority remote setup, backup help &amp; printer troubleshooting. Completely optional — your lifetime key never expires.</p>
+            <strong>Annual Indian FY Renewal / AMC &middot; <span class="mono">&#8377;1,200 / FY</span></strong>
+            <p>Unlocks the next Indian Financial Year (<code>1 Apr &ndash; 31 Mar</code>) with updates, remote setup help, and priority support. Works offline via signed key or 1-click Online Sync.</p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" data-open-contact="AMC">Add / Request AMC</button>
+          <button type="button" class="btn btn-outline btn-sm" data-open-contact="Annual FY Renewal / AMC">Renew Financial Year</button>
         </div>
-        <div class="extra-pill-card">
+        <div class="extra-pill-card reveal delay-100">
           <div>
-            <strong>Want a walkthrough or more testing time?</strong>
-            <p>Book a quick live demo or request a free <strong>15-Day Trial Extension</strong> key for your shop PC.</p>
+            <strong>Want a live walkthrough or extra testing time?</strong>
+            <p>Book a quick demo or request a free <strong>15-Day Trial Extension</strong> key for your shop PC before deciding.</p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" data-open-contact="Live Demo / 15-Day Trial Extension">Demo / 15-Day Extension</button>
         </div>
       </div>
 
-      <div class="custom-banner" id="custom">
+      <div class="custom-banner reveal" id="custom">
         <div class="custom-copy">
           <p class="section-kicker mono">EXTRA SERVICE &middot; TAILORED FOR YOUR SHOP</p>
           <h3>Need K-Ledger customised for your specific business?</h3>
           <p>
-            Running a specialized mobile service center, wholesale distributor, or hardware store with unique rules? I offer paid one-on-one customisation built directly on top of K-Ledger Pro — including custom A4/thermal invoice formats, shop-specific warranty or batch fields, custom reports, and migrating your existing Excel or Tally stock sheets.
+            Running a specialized mobile service center, wholesale distributor, or hardware store with unique rules? Paid one-on-one customisation is available on top of K-Ledger Pro — including custom A4/thermal invoice formats, shop-specific warranty or batch fields, custom reports, and migrating your existing Excel or Tally stock sheets.
           </p>
         </div>
         <div class="custom-cta">
@@ -390,90 +535,204 @@
     </div>
   </section>
 
-  <!-- HOW TO BUY & ACTIVATE -->
+  <!-- 07 / HOW TO BUY & ACTIVATE -->
   <section class="section section-light" id="how-to-buy">
     <div class="container">
-      <div class="section-head">
-        <p class="section-kicker mono">05 / HOW TO BUY &amp; ACTIVATE</p>
+      <div class="section-head reveal">
+        <p class="section-kicker mono">07 / HOW TO BUY &amp; ACTIVATE</p>
         <h2 class="section-title">Hardware-locked activation in under 2 minutes.</h2>
       </div>
 
       <div class="steps-grid">
-        <div class="step-card">
+        <div class="step-card reveal">
           <span class="step-num mono">01</span>
           <h3>Install &amp; Test Free</h3>
-          <p>Download <code>K-Ledger Setup.exe</code> and run the full Pro edition on your actual shop PC for 30 days. Zero sign-up required.</p>
+          <p>Download <code>K-Ledger Setup.exe</code> and test the full Pro edition on your actual shop PC and printers for 30 days. Zero sign-up required.</p>
         </div>
 
-        <div class="step-card">
+        <div class="step-card reveal delay-100">
           <span class="step-num mono">02</span>
-          <h3>Send Your Device Code or Voucher</h3>
-          <p>Open <strong>Owner Settings &rarr; License &amp; About</strong>, copy your <code>KL-XXXX-XXXX</code> Device Code, and email <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a> — or redeem a prepaid card on the <a href="vouchers.html">Voucher Portal</a>.</p>
+          <h3>Send Device Code or Voucher</h3>
+          <p>Open <strong>Owner Settings &rarr; License &amp; About</strong>, copy your <code>KL-XXXX-XXXX</code> Device Code, and email <a href="mailto:kaif5.kh@gmail.com">kaif5.kh@gmail.com</a> — or verify a prepaid card on the <a href="vouchers.html">Voucher Portal</a>.</p>
         </div>
 
-        <div class="step-card">
+        <div class="step-card reveal delay-200">
           <span class="step-num mono">03</span>
-          <h3>Paste &amp; Unlock This PC</h3>
-          <p>Once confirmed, you receive your hardware-locked Ed25519 Activation Key and official License Certificate. Paste it in K-Ledger to permanently unlock your shop PC.</p>
+          <h3>Paste Key or Sync Online</h3>
+          <p>Receive your cryptographically signed Ed25519 key (<code>KL-PRO-YYYY-03-31-...</code>) and paste it offline — or use <strong>Check Online Renewal</strong> when connected to unlock immediately.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CHANGELOG (auto-synced with GitHub Releases) -->
-  <section class="section section-warm" id="changelog">
+  <!-- 08 / PUBLIC FAQs (Smooth CSS Grid Accordion) -->
+  <section class="section section-warm" id="faq">
     <div class="container">
-      <div class="section-head">
-        <p class="section-kicker mono">06 / VERSION HISTORY</p>
+      <div class="section-head reveal">
+        <p class="section-kicker mono">08 / FREQUENTLY ASKED QUESTIONS</p>
+        <h2 class="section-title">Straight answers before you install.</h2>
+        <p class="section-desc">
+          Everything a shop owner asks about offline reliability, Indian Financial Year renewals, GST exports, repair tracking, and data safety.
+        </p>
+      </div>
+
+      <div class="faq-list reveal delay-100">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>Does K-Ledger need internet to bill customers or print invoices?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>No. K-Ledger runs locally on your Windows PC using an on-device SQLite database. Billing, stock, serials, repairs, A4/thermal printing, and GSTR-1/2B/3B Excel exports all work without internet. Multi-PC LAN and Phone QR scanning run strictly over your local shop Wi-Fi router.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How does the One-Time License + Annual Indian FY Renewal work?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>You pay the hardware-locked license price (<code>&#8377;7,999</code> Standard or <code>&#8377;11,999</code> Pro) once for your shop PC, which includes your first Indian Financial Year (ending <code>31 March</code>). From the next Financial Year onward (<code>1 April &ndash; 31 March</code>), you only pay the small annual renewal / AMC fee (<code>&#8377;1,200 / FY</code>) — not the full software price again. You can also renew multiple Financial Years in advance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What happens on 1 April if I forget to renew on time? Will I lose my data?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>No. K-Ledger shows a reminder 15 days before 31 March, followed by a full <strong>15-day grace period (1&ndash;15 April)</strong> where billing continues normally. If still unrenewed on 16 April, only new bill, quotation, and repair creation pauses until you enter your renewal key (or click Check Online Renewal). Past invoices, reprints, encrypted <code>.klbak</code> backups, and GSTR-1/2B/3B exports stay accessible in Read-Only mode.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Does the Repair Desk work for mobile, appliance, or auto shops — not just PCs?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>Yes. Inside <em>Owner Settings &rarr; Modules &amp; Repair Config</em>, you can switch between presets for <strong>Computer &amp; Printer</strong>, <strong>Mobile &amp; Tablet</strong>, <strong>Home Appliances</strong>, <strong>Auto / Two-Wheeler</strong>, <strong>Watch &amp; General</strong>, or <strong>Custom</strong>. Primary ID labels (Serial / IMEI / Reg No.), storage shelf labels, accessories, and quick service presets adapt automatically.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Are quotations and proforma invoices included in my GST returns?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>No. You can issue quotations (<code>QT-</code>) and proforma invoices (<code>PI-</code>) via <code>F10</code>, and they stay non-accounting estimates — they do not deduct stock and do not appear in GSTR-1 or GSTR-3B. Only after you convert a proforma into a final Sales Tax Invoice does it enter your accounting books and GST exports.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can I fix a counter billing mistake without deleting and re-entering the whole bill?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>Yes. K-Ledger includes <strong>Atomic Edit Bill</strong>, which reopens the exact invoice while preserving its original Invoice Number, swapping serials and stock atomically, and keeping split payments intact. Staff edits still respect your hidden <code>Min Rate</code> floor, and only the Owner can change an invoice date.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can Staff see my purchase prices, profit margins, or bank balances?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>No. Staff accounts only see asking Sell Rates and daily billing/repair screens. Purchase bills, Buy/Outsource costs, hidden <code>Min Rate</code> floors, Stock Valuation, Revenue Analytics, Supplier Khata, Bank Ledger, Credit Pending Alerts, and GST Returns stay locked to Owner/Manager permissions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How do I back up my shop data, and why does Windows SmartScreen warn on first install?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>K-Ledger supports automatic Daily/Weekly/Monthly backups plus a 1-click End-of-Day <strong>Encrypted <code>.klbak</code> Backup &amp; Exit</strong> prompt for USB pen drives or external folders. On first install, Windows SmartScreen warns for independent desktop installers that do not pay recurring corporate EV code-signing fees — click <strong>More info &rarr; Run anyway</strong> to install safely from this official site or GitHub Releases.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 / CHANGELOG (Auto-synced live with GitHub Releases) -->
+  <section class="section section-light" id="changelog">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-kicker mono">09 / VERSION HISTORY</p>
         <h2 class="section-title">Recent updates.</h2>
       </div>
 
       <div class="changelog-list" id="changelogList">
-        <article class="log-item">
+        <article class="log-item reveal">
           <div class="log-meta mono">
-            <span class="log-ver">v1.4.4</span>
-            <span class="log-tag">LATEST</span>
+            <span class="log-ver">Latest</span>
+            <span class="log-tag">FALLBACK</span>
           </div>
           <div class="log-body">
-            <h3>Multi-Bank Ledger, 2-Panel Rack Manager &amp; Mall-Style Stickers</h3>
+            <h3>Release notes sync automatically from GitHub Releases</h3>
             <ul>
-              <li><strong>Owner-Only Multi-Bank Ledger &amp; Cheque Register (<code>Alt+6</code>):</strong> Track CURRENT, SAVINGS &amp; OD accounts, B2C/B2B inflows, 1-click counter cash deposits, and pending/cleared/bounced cheques.</li>
-              <li><strong>2-Panel Rack Manager (<code>Alt+L</code>) &amp; Leak-Free Stickers (<code>Alt+B</code>):</strong> Organize shelves in a split-pane view with scan-to-tick, direct <code>RACK:&lt;CODE&gt;</code> label printing, and Mall-Style Retail Tags or Minimal Code Only stickers.</li>
-              <li><strong>Hard Expiry Protection, Bar &harr; Pie Charts &amp; Date Sorting:</strong> Automatic FEFO billing blocks on expired batches, interactive Bar/Pie toggles across charts, and chronological date sorting across reports and ledgers.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="log-item">
-          <div class="log-meta mono">
-            <span class="log-ver">v1.4.3</span>
-          </div>
-          <div class="log-body">
-            <h3>Official GSTR-1 V2.2 Compliance, Role Controls &amp; Faster POS</h3>
-            <ul>
-              <li><strong>1-Click GSTR-1 V2.2 &amp; Purchase Register (GSTR-2B):</strong> Export official Government GST Offline Tool <code>.xlsx</code> workbooks with pre-export HSN/GSTIN readiness checks and Owner-only report locks.</li>
-              <li><strong>Smart Role &amp; Repair Upgrades:</strong> Owner/Manager below-cost overrides with warnings (Staff blocked), removable Repair parts with automatic Shop Stock restoration, and dedicated <strong>Repair Sales</strong> tracking.</li>
-              <li><strong>Faster Counter POS:</strong> Auto-incrementing quantities on repeat scans/selections, auto-uppercase serial/IMEI inputs, cleaner Sales screen, and updated <code>F1</code> Tally Guide &amp; FAQs.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="log-item">
-          <div class="log-meta mono">
-            <span class="log-ver">v1.4.1</span>
-          </div>
-          <div class="log-body">
-            <h3>Tally-Style Workflows, Counter Privacy &amp; Repair Desk History</h3>
-            <ul>
-              <li><strong>Counter Privacy &amp; Pricing Guardrails:</strong> Hidden Owner-only <code>Min Rate</code> floor blocks Staff under-selling without revealing the bottom price, Valuation &amp; Purchase Bills stay hidden from Staff, and MRP is now an optional Settings toggle.</li>
-              <li><strong>Repair Desk Upgrades:</strong> <code>Add Part from Shop Stock</code> is now included in Standard with smart part filtering, newest-first date filters, and automatic Returning Customer repair history.</li>
-              <li><strong>Faster Daily Workflow:</strong> Bill-Wise vs. Item-Wise purchase entry (<code>Ctrl+H</code>), silent Move Stock, full-screen modals, Daily/Weekly/Monthly auto-backups, and End-of-Day 1-Click Encrypted <code>.klbak</code> Backup &amp; Exit.</li>
+              <li>When online, this section pulls the latest published releases directly from <code>KaifH-PC/k-ledger-web</code> with zero manual site edits required.</li>
+              <li>Includes the 3-return GST suite (GSTR-1 V2.2, GSTR-2B, GSTR-3B), Atomic Edit Bill, Universal Multi-Trade Repair Desk (List &amp; Kanban Board), manual WhatsApp/SMS/Email alerts, Credit Pending Alerts, and Indian FY licensing.</li>
             </ul>
           </div>
         </article>
       </div>
 
-      <div class="changelog-footer">
+      <div class="changelog-footer reveal delay-100">
         <a
           href="https://github.com/KaifH-PC/k-ledger-web/releases"
           target="_blank"
@@ -491,7 +750,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <div class="brand">
-          <img src="icon.png" alt="K-Ledger" class="brand-icon" width="28" height="28" />
+          <img src="icon.png" alt="K-Ledger" class="brand-icon" width="28" height="28" loading="lazy" decoding="async" />
           <span class="brand-name">K-Ledger</span>
         </div>
         <p>Built by <strong>Kaif Hussain</strong> in Assam, India.</p>
@@ -499,6 +758,7 @@
 
       <div class="footer-links">
         <a href="legal.html#privacy">Privacy</a>
+        <a href="handbook.html" class="footer-quiet">Operator Guide</a>
         <a href="legal.html#terms">Terms</a>
         <a href="legal.html#refunds">Refunds</a>
         <a href="vouchers.html">Verify Voucher</a>
@@ -514,7 +774,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
       <div class="modal-head">
         <div>
-          <p class="modal-kicker mono" data-version-badge>v1.4.4</p>
+          <p class="modal-kicker mono" data-version-badge>Latest</p>
           <h3 id="dlTitle">Download K-Ledger for Windows</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
@@ -548,7 +808,7 @@
       <div class="modal-head">
         <div>
           <p class="modal-kicker mono">DIRECT DEVELOPER SUPPORT</p>
-          <h3 id="ctTitle">Request a License or Custom Quote</h3>
+          <h3 id="ctTitle">Request a License, FY Renewal or Quote</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
       </div>
@@ -558,26 +818,26 @@
           <label class="field">
             <span>Plan / Request Type</span>
             <select id="reqPlan">
-              <option value="K-Ledger Pro (Lifetime - ₹6,999)">K-Ledger Pro (Lifetime — ₹6,999)</option>
-              <option value="K-Ledger Standard (Lifetime - ₹4,999)">K-Ledger Standard (Lifetime — ₹4,999)</option>
+              <option value="K-Ledger Pro (1st FY Included - ₹11,999)">K-Ledger Pro (1st FY Included — &#8377;11,999)</option>
+              <option value="K-Ledger Standard (1st FY Included - ₹7,999)">K-Ledger Standard (1st FY Included — &#8377;7,999)</option>
+              <option value="Annual Indian FY Renewal / AMC (₹1,200/FY)">Annual Indian FY Renewal / AMC (&#8377;1,200 / FY)</option>
               <option value="Custom Shop Edition Inquiry">Custom Shop Edition (Tailored Quote)</option>
               <option value="Live Demo / 15-Day Trial Extension">Live Demo / 15-Day Trial Extension</option>
-              <option value="Optional Annual Maintenance &amp; Priority Support (AMC - ₹1,200/yr)">Optional AMC &amp; Priority Support (₹1,200/yr)</option>
             </select>
           </label>
 
           <label class="check-field">
-            <input type="checkbox" id="reqAmc" />
-            <span>Also include Optional Annual Maintenance &amp; Priority Support (<strong>AMC — ₹1,200/yr</strong>)</span>
+            <input type="checkbox" id="reqMultiFy" />
+            <span>Stack <strong>+1 Extra Financial Year Renewal</strong> in advance (&#8377;1,200/FY)</span>
           </label>
 
           <label class="field">
             <span>Shop Name</span>
-            <input type="text" id="reqShop" placeholder="e.g., Apex Tech &amp; Mobiles" />
+            <input type="text" id="reqShop" placeholder="e.g., Brahmaputra Tech &amp; Service" />
           </label>
 
           <label class="field">
-            <span>Device Code <small>(from Owner Settings &rarr; License)</small></span>
+            <span>Device Code <small>(from Owner Settings &rarr; License &amp; About)</small></span>
             <input type="text" id="reqCode" class="mono" placeholder="KL-XXXX-XXXX (optional for demos)" />
           </label>
 
