@@ -8,7 +8,8 @@
   <link rel="icon" href="https://kaifh-pc.github.io/k-ledger-web/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css" />
   <style>
     .hb-hero {
@@ -130,7 +131,7 @@
   <header class="site-header scrolled">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="icon.png" alt="K-Ledger" class="brand-icon" width="32" height="32" />
+        <picture><source srcset="icon.webp" type="image/webp" /><img src="icon.png" alt="" aria-hidden="true" class="brand-icon" width="32" height="32" decoding="async" /></picture>
         <span class="brand-name">K-Ledger</span>
         <span class="version-pill mono"><span data-version-badge>Latest</span> Handbook</span>
       </a>
@@ -368,7 +369,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <div class="brand">
-          <img src="icon.png" alt="K-Ledger" class="brand-icon" width="28" height="28" loading="lazy" decoding="async" />
+          <picture><source srcset="icon.webp" type="image/webp" /><img src="icon.png" alt="" aria-hidden="true" class="brand-icon" width="28" height="28" loading="lazy" decoding="async" /></picture>
           <span class="brand-name">K-Ledger</span>
         </div>
         <p>Operator &amp; Training Reference &middot; <span data-version-badge>Latest</span></p>
@@ -382,6 +383,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

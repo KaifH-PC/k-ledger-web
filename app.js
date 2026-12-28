@@ -55,10 +55,46 @@
     }
   }
 
-  // 4. Off-Screen Video Auto-Pause (Keeps Scrolling Smooth on Laptops & Phones)
-  const autoplayVideos = document.querySelectorAll("video[autoplay]");
-  if (autoplayVideos.length && "IntersectionObserver" in window) {
-    autoplayVideos.forEach((vid) => {
+  // 4. Lazy-Hydrate Videos + Off-Screen Auto-Pause (Zero Initial Payload Bloat)
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+
+  function hydrateVideoSource(vid) {
+    if (!vid || vid.dataset.hydrated === "1") return;
+    const src = vid.getAttribute("data-src");
+    if (!src) return;
+    vid.dataset.hydrated = "1";
+    const source = document.createElement("source");
+    source.src = src;
+    source.type = "video/mp4";
+    vid.insertBefore(source, vid.firstChild);
+    vid.preload = "metadata";
+    vid.load();
+  }
+
+  // 4a. Desktop-Only Deferred Hero Background Video (after window.load -> 0 LCP impact)
+  const heroVideo = document.querySelector('video[data-desktop-only="1"]');
+  if (heroVideo && !prefersReducedMotion && !saveData && window.innerWidth >= 768) {
+    window.addEventListener("load", () => {
+      const startHero = () => {
+        heroVideo.addEventListener("canplay", () => {
+          heroVideo.classList.add("is-loaded");
+        }, { once: true });
+        hydrateVideoSource(heroVideo);
+        const p = heroVideo.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      };
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(startHero, { timeout: 1200 });
+      } else {
+        setTimeout(startHero, 350);
+      }
+    }, { once: true });
+  }
+
+  // 4b. Below-the-Fold Lazy Videos (Poster at 550px ahead, Stream & Autoplay at 220px, Pause off-screen)
+  const lazyVideos = document.querySelectorAll('video[data-lazy-video="1"]');
+  if (lazyVideos.length) {
+    lazyVideos.forEach((vid) => {
       vid.dataset.autoPaused = "0";
       vid.dataset.userPaused = "0";
       vid.addEventListener("pause", () => {
@@ -68,27 +104,60 @@
         vid.dataset.userPaused = "0";
         vid.dataset.autoPaused = "0";
       });
+      // Fallback if user taps controls before observer fires
+      vid.addEventListener("pointerdown", () => {
+        if (vid.dataset.poster && !vid.poster) vid.poster = vid.dataset.poster;
+        hydrateVideoSource(vid);
+      }, { once: true, passive: true });
     });
 
-    const vidObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const vid = entry.target;
-          if (entry.isIntersecting) {
-            if (vid.dataset.userPaused !== "1" && vid.paused) {
-              vid.dataset.autoPaused = "0";
-              const p = vid.play();
-              if (p && typeof p.catch === "function") p.catch(() => {});
+    if ("IntersectionObserver" in window) {
+      const posterObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const vid = entry.target;
+            const pUrl = vid.getAttribute("data-poster");
+            if (pUrl && !vid.poster) vid.poster = pUrl;
+            obs.unobserve(vid);
+          });
+        },
+        { rootMargin: "550px 0px" }
+      );
+
+      const playObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              const pUrl = vid.getAttribute("data-poster");
+              if (pUrl && !vid.poster) vid.poster = pUrl;
+              if (!saveData) hydrateVideoSource(vid);
+              if (!prefersReducedMotion && !saveData && vid.dataset.userPaused !== "1" && vid.paused) {
+                vid.dataset.autoPaused = "0";
+                const p = vid.play();
+                if (p && typeof p.catch === "function") p.catch(() => {});
+              }
+            } else if (!vid.paused) {
+              vid.dataset.autoPaused = "1";
+              vid.pause();
             }
-          } else if (!vid.paused) {
-            vid.dataset.autoPaused = "1";
-            vid.pause();
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    autoplayVideos.forEach((vid) => vidObs.observe(vid));
+          });
+        },
+        { rootMargin: "220px 0px", threshold: 0.05 }
+      );
+
+      lazyVideos.forEach((vid) => {
+        posterObs.observe(vid);
+        playObs.observe(vid);
+      });
+    } else {
+      lazyVideos.forEach((vid) => {
+        const pUrl = vid.getAttribute("data-poster");
+        if (pUrl) vid.poster = pUrl;
+        hydrateVideoSource(vid);
+      });
+    }
   }
 
   // 5. Active Navbar Section Highlight + Handbook Sticky TOC Highlight
@@ -569,6 +638,7 @@
     return bullets.slice(0, MAX_BULLETS_PER_RELEASE);
   }
 
+  function syncGitHubReleases() {
   fetch(RELEASES_LIST_API)
     .then((r) => (r.ok ? r.json() : null))
     .then((list) => {
@@ -647,4 +717,18 @@
       }
     })
     .catch(() => {});
+  }
+
+  const scheduleReleaseSync = () => {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(syncGitHubReleases, { timeout: 1500 });
+    } else {
+      setTimeout(syncGitHubReleases, 450);
+    }
+  };
+  if (document.readyState === "complete") {
+    scheduleReleaseSync();
+  } else {
+    window.addEventListener("load", scheduleReleaseSync, { once: true });
+  }
 })();

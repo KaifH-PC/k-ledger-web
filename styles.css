@@ -15,16 +15,16 @@
   --bg-dark-elevated: #151b24;
   --ink: #14181f;
   --ink-secondary: #4c5360;
-  --ink-muted: #6e7684;
+  --ink-muted: #505866;
   --border: #dfe2e7;
   --border-strong: #c5cbd6;
   --border-dark: rgba(255, 255, 255, 0.13);
   --accent: #1b499e;
   --accent-hover: #153a7e;
   --accent-soft: #eef3fb;
-  --emerald: #059669;
+  --emerald: #047857;
   --emerald-soft: #ecfdf5;
-  --sheet-green: #107c41;
+  --sheet-green: #0d6b38;
   --sheet-green-soft: #edf7f1;
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -71,26 +71,16 @@ button { font: inherit; cursor: pointer; }
    Scroll & Entrance Animations (TrueFlo-Inspired Weighted Motion Physics)
    ========================================================================== */
 
-@keyframes heroFadeUp {
+@keyframes modalReveal {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
-.js-ready .hero-anim {
-  opacity: 0;
-  animation: heroFadeUp 0.78s var(--ease-smooth) forwards;
-}
-.js-ready .hero-anim.ha-1 { animation-delay: 0.04s; }
-.js-ready .hero-anim.ha-2 { animation-delay: 0.12s; }
-.js-ready .hero-anim.ha-3 { animation-delay: 0.22s; }
-.js-ready .hero-anim.ha-4 { animation-delay: 0.32s; }
-.js-ready .hero-anim.ha-5 { animation-delay: 0.40s; }
 
 .js-ready .reveal {
   opacity: 0;
@@ -321,6 +311,11 @@ button { font: inherit; cursor: pointer; }
   position: absolute;
   inset: 0;
   z-index: 0;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse 80% 65% at 78% 36%, rgba(27, 73, 158, 0.22), transparent 68%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 100% 100%, 28px 28px;
 }
 
 .hero-video {
@@ -329,6 +324,12 @@ button { font: inherit; cursor: pointer; }
   object-fit: cover;
   filter: blur(2.5px) saturate(0.72) brightness(0.46);
   transform: scale(1.03);
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.hero-video.is-loaded {
+  opacity: 1;
 }
 
 .hero-scrim {
@@ -1276,6 +1277,9 @@ button { font: inherit; cursor: pointer; }
   color: var(--ink-muted);
 }
 
+.footer-brand strong { color: var(--ink); }
+.brand picture { display: inline-flex; flex-shrink: 0; }
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -1312,7 +1316,7 @@ button { font: inherit; cursor: pointer; }
   border: 1px solid var(--border);
   box-shadow: 0 28px 64px -18px rgba(13, 17, 23, 0.45);
   overflow: hidden;
-  animation: heroFadeUp 0.28s var(--ease-quint) forwards;
+  animation: modalReveal 0.24s var(--ease-quint) forwards;
 }
 
 .modal-head {
@@ -1432,7 +1436,6 @@ button { font: inherit; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js-ready .hero-anim,
   .js-ready .reveal {
     opacity: 1 !important;
     transform: none !important;
